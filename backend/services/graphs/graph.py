@@ -55,3 +55,50 @@ class Graph:
             "edges": edges,
             "adjacency": self.adjacency,
         }
+
+
+def buildSampleGraph(stage: int = 1, seed: Optional[int] = None)-> Graph:
+    """Builds a deterministic or stage-scaled graph with cycles and normalized coordinates"""
+
+    if stage <= 1 and seed is None:
+        adjacency = {
+            "A": ["B", "C"],
+            "B": ["A", "D", "E"],
+            "C": ["A", "E"],
+            "D": ["B"],
+            "E": ["B", "C"],
+        }
+        positions = {
+            "A": (0.5, 0.14),
+            "B": (0.25, 0.45),
+            "C": (0.75, 0.45),
+            "D": (0.2, 0.82),
+            "E": (0.65, 0.82),
+        }
+
+        return Graph(adjacency=adjacency, positions=positions, directed=False)
+
+    rng = random.Random(seed)
+    numNodes = min(4 + stage, 9)
+    nodeIds = [chr(65 + i) for i in range(numNodes)]
+    adjacency: Dict[str, List[str]] = {nid: [] for nid in nodeIds}
+
+    # Spanning tree to guarantee connectivity 
+    for i in range(1, numNodes):
+        parent = nodeIds[rng.randrange(0, i)]
+        child = nodeIds[i]
+        adjacency[parent].append(child)
+        adjacency[child].append(parent)
+
+    #Add extra edges to introduce cycles
+    extraEdges = min(stage, numNodes - 1 )
+    for _ in range (extraEdges):
+        u, v = rng.sample(nodeIds, 2)
+        if v not in adjacency[u]:
+            adjacency[u].append(v)
+            adjacency[v].append(u)
+
+    for nid in adjacency:
+        adjacency[nid].sort
+
+    return Graph(adjacency=adjacency, directed=False)
