@@ -7,9 +7,9 @@ TUTORIALS: Dict[str, List[Dict[str, Any]]] = {
     "trees": [
         {
             "step": 1,
-            "title": "Anatomy of a Binayr Search Tree",
+            "title": "Anatomy of a Binary Search Tree",
             "cactnodeScript": (
-                "Welcome! In a Binary Search Tree (BST), every node's left child is smaller"
+                "Welcome! In a Binary Search Tree, every node's left child is smaller"
                 "and its right child is larger. Click the root node (10) to begin."
             ),
             "pythonCode": (
@@ -94,6 +94,75 @@ TUTORIALS: Dict[str, List[Dict[str, Any]]] = {
         }
     ],
     "linear": [
-        
+        {
+            "step": 1,
+            "title": "Stacks: Last-In, First-Out (LIFO)",
+            "cactnodeScript": (
+                "A Python list makes a great Stack: append() pushes to the top and pop() removes from the top in 0(1)."
+                "Click the element that pop() will remove next!"
+            ),
+            "pythonCode": (
+                "stack = ['A', 'B','C']\n"
+                "top = stack.pop()   #Removes'C' in 0(1)"
+            ),
+            "highlightLine": 2,
+            "visualState": {
+                "mode": "stack",
+                "elements": ["A", "B","C"],
+                "activeIds": ["C"],
+            },
+            "expectedClickId": "C",
+        },
+        {
+            "step": 2,
+            "title": "Queues: First-In, First-Out (FIFO)",
+            "cactnodeScript": (
+                "Using list.pop(0) shifts every element in 0(n) time. Instead, collections.deque.popleft()"
+                "remvoes from the front in 0(1)! Click the element popleft() removes."
+            ),
+            "pythonCode": (
+                "from collections import deque\n"
+                "queue = deque(['A', 'B', 'C'])\n"
+                "front = queue.popleft()    #Remvoes 'A' in 0(1)"
+            ),
+            "highlightLine": 3,
+            "visualState": {
+                "mode": "queue",
+                "elements": ["A", "B","C"],
+                "activeIds": ["A"],
+            },
+            "expectedClickId": "A",
+        },
+    ],
+    "graphs": [
+        {
+            "step": 1,
+            "title": "Adjacency Lists & Cycles",
+            "cactnodeScript": (
+                "Graphs connect nodes with edges and can contain cycles! We track a visited set"
+                "so we never loop forever. Click start node 'A' to inspect its neighbors."
+            ),
+            "pythonCode": (
+                "graph={\n"
+                "   'A': ['B', 'C'],\n"
+                "   'B': ['A', 'C'],\n"
+                "   'C': ['A', 'B'],\n"
+                "}"
+            ),
+            "highlightLine": 2,
+            "visualState": {
+                "nodes": [
+                    {"id":"10", "val": 10, "x":0.5, "y":0.2},
+                    {"id":"5", "val": 5, "x":0.28, "y":0.65},
+                    {"id":"15", "val": 10, "x":0.72, "y":0.65},
+                ],
+                "edges": [
+                    {"source": "A", "target": "B"},
+                    {"source": "A", "target": "C"},
+                    {"source": "B", "target": "C"},
+                ]
+            },
+            "expectedClickId": "A",
+        }
     ]
 }
