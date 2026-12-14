@@ -194,3 +194,10 @@ TUTORIALS: Dict[str, List[Dict[str, Any]]] = {
         }
     ]
 }
+
+
+def getTutorials(module: str) -> List[Dict[str, Any]]:
+    """Return ordered interactive tutoriaals steps for a data structure module"""
+    if module not in TUTORIALS:
+        raise ValueError(f"Unsupported tutoriaal module: {module}")
+    return TUTORIALS[module]
