@@ -152,6 +152,33 @@ TUTORIALS: Dict[str, List[Dict[str, Any]]] = {
             "highlightLine": 2,
             "visualState": {
                 "nodes": [
+                    {"id":"A", "x":0.5, "y":0.18},
+                    {"id":"B", "x":0.25, "y":0.72},
+                    {"id":"C", "x":0.75, "y":0.72},
+                ],
+                "edges": [
+                    {"source": "A", "target": "B"},
+                    {"source": "A", "target": "C"},
+                    {"source": "B", "target": "C"},
+                ],
+                "activeIds": ["A"]
+            },
+            "expectedClickId": "A",
+        },
+        {
+            "step": 2,
+            "title": "BFS (Queue) vs. DFS (Stack)",
+            "cactnodeScript": (
+                "BFS uses collections.deque to explore level-by-level, while DFS uses a stack/recursion "
+                "to dive deep first. You're ready to trace both!"
+            ),
+            "pythonCode": (
+                "queue = deque(['A'])\n"
+                "visited = {'A'}"
+            ),
+            "highlightLine": 1,
+            "visualState": {
+                "nodes": [
                     {"id":"10", "val": 10, "x":0.5, "y":0.2},
                     {"id":"5", "val": 5, "x":0.28, "y":0.65},
                     {"id":"15", "val": 10, "x":0.72, "y":0.65},
@@ -160,9 +187,10 @@ TUTORIALS: Dict[str, List[Dict[str, Any]]] = {
                     {"source": "A", "target": "B"},
                     {"source": "A", "target": "C"},
                     {"source": "B", "target": "C"},
-                ]
+                ],
+                "activeIds": ["A","B","C"]
             },
-            "expectedClickId": "A",
+            "expectedClickId": None,
         }
     ]
 }
