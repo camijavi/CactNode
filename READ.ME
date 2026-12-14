@@ -1,12 +1,24 @@
-COMMANDS TO RUN APP:
-.venv\Scripts\activate.bat --> activate virtual environment
+SET UP AND RUN THE APP (Windows):
+From the repository root, create a virtual environment:
+python -m venv .venv
 
-flask --app app run --debug --> run dev server
+Activate it in PowerShell:
+.\.venv\Scripts\Activate.ps1
 
-http://127.0.0.1:5000/ --> dev server
+Or activate it in Command Prompt:
+.\.venv\Scripts\activate.bat
+
+Install the backend dependencies:
+python -m pip install -r backend\requirements.txt
+
+Run the development server:
+cd backend
+python -m flask --app app run --debug
+
+Open http://127.0.0.1:5000/ in your browser. When finished, run `deactivate` to exit the virtual environment.
 
 
-HOW DOES THE APP WILL WORK??
+HOW WILL THE APP WORK?
 Its a binary tree trasversal game with python flask and javascript
 
 User will enter the correct order of each binay tree:
@@ -20,3 +32,4 @@ Individuals tabs per game
 Since it's a game. There will be a clock, which i have to animate. Maybe a sandclock or normal clock (we'll see :0)
 User will keep a record, which will be store on the browser to keep app simple
 
+pip install flask-cors pytest
