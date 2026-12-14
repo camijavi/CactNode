@@ -1,7 +1,7 @@
 import random
 from typing import Dict, Any, List
-from services.binaryTree import BinarySearchTree
-from services.traversals import getPreorder, getInorder, getPostOrder
+from backend.services.binaryTree import BinarySearchTree
+from backend.services.traversals import getPreorder, getInorder, getPostOrder
 
 #Stage configu rules: (nodeCount, timeLimitSeconds)
 STAGE_DIFFICULTY_TABLE = {

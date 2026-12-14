@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.difficultyEngine import generateQuizStage
+from backend.services.difficultyEngine import generateQuizStage
 
 quizBp = Blueprint("quiz", __name__)
 

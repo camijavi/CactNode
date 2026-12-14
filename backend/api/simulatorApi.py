@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
-from services.binaryTree import BinarySearchTree
-from services.traversals import generateTraversalTrace
-from services.difficultyEngine import generateTreeByCount
+from backend.services.binaryTree import BinarySearchTree
+from backend.services.traversals import generateTraversalTrace
+from backend.services.difficultyEngine import generateTreeByCount
 
 simulatorBp = Blueprint("simulator", __name__)
 

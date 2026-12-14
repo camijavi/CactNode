@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.difficultyEngine import generateCombinedChallenge
+from backend.services.difficultyEngine import generateCombinedChallenge
 
 gameBp = Blueprint("game", __name__)
 
