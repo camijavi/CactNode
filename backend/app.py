@@ -1,15 +1,12 @@
-from flask import Flask, jsonify
-from views.pageRoutes import Pages
+from flask import Flask
+from flask_cors import CORS
 
-app = Flask(__name__)
+from api.gameApi import gameBp
+from api.quizApi import quizBp
+from api.simulatorApi import simulatorBp
+from api.tutorials import tutorialsBp
 
-@app.route("/")
-def home():
-    return "<h1>Hello, Binary Trees! wow </h1>"
 
-@app.route("/api/status")
-def status():
-    return jsonify({"status":"running", "framework":"Flask"})
-
-if __name__ == "__main__":
-    app.run(debug=True)
+def createApp():
+    app = Flask(__name__)
+    app.config
