@@ -37,14 +37,12 @@ def getRound(module:str):
     return jsonify(challenge)
 
 
-
-
 @gameBp.route("/calculate-score", methods = ["POST"])
 def calculateScore():
     """Calculate points based on sateg cleared, remaining time and active combo streak."""
 
     data = request.get_json() or {}
-    stage = max(1, int(data.get("stage",1)))
+    stage = max(1, int(data.get("stage", 1)))
     timeLeft = max(0, float(data.get("timeLeft", 0)))
     streak = max(0, int(data.get("streak", 0)))
 
