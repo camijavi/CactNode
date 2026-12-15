@@ -1,5 +1,5 @@
 from typing import Optional, List, Dict, Any
-from backend.services.binaryTree import TreeNode
+from backend.services.trees.binaryTree import TreeNode 
 
 def getPreorder(root: Optional[TreeNode]) -> List[int]:
     """Pre-order Traversal: Root -> Left -> Right"""

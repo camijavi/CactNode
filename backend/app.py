@@ -1,15 +1,28 @@
-from flask import Flask, jsonify
-from views.pageRoutes import Pages
+from flask import Flask
+from flask_cors import CORS
 
-app = Flask(__name__)
+from api.gameApi import gameBp
+from api.quizApi import quizBp
+from api.simulatorApi import simulatorBp
+from api.tutorials import tutorialsBp
 
-@app.route("/")
-def home():
-    return "<h1>Hello, Binary Trees! wow </h1>"
 
-@app.route("/api/status")
-def status():
-    return jsonify({"status":"running", "framework":"Flask"})
+def createApp():
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = "binary-tree-mastery-dev-key"
 
-if __name__ == "__main__":
-    app.run(debug=True)
+    CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173"]}})
+
+    app.register_blueprint(tutorialsBp, urlPrefix="/api/tutorials")
+    app.register_blueprint(simulatorBp, urlPrefix="/api/simulator")
+    app.register_blueprint(quizBp, urlPrefix="/api/quiz")
+    app.register_blueprint(gameBp, urlPrefix="/api/game")
+
+
+    return app
+
+
+app = createApp()
+
+if __name__== "__main__":
+    app.run(debug=True, port=5000)

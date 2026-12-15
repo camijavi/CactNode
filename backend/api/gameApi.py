@@ -1,23 +1,48 @@
+import random
 from flask import Blueprint, jsonify, request
-from backend.services.difficultyEngine import generateCombinedChallenge
+from services.difficultyEngine import generateCombinedChallenge
+from services.graphs.traversals import generatePathfinderChallenge
+from services.linear.stackQueue import generatePacketSorterChallenge
 
 gameBp = Blueprint("game", __name__)
+VALID_MODULES = {"trees", "linear", "graphs", "all"}
 
-@gameBp.route("/roud", methods = ["GET"])
-def getRound():
-    """Generate a combined survival mode round with a randomly assigned traversal."""
+@gameBp.route("/<module>/round", methods = ["GET"])
+def getRound(module:str):
+    """Generate a randomized survival mode round for a module or mixed boss run ('all')"""
+    moduleKey = module.lower()
+
+    # CREATE A GLOBAL MESSAGE OR ERROR MESSAGE TO AVOID REPEATING CODE
+    if moduleKey not in VALID_MODULES:
+        return jsonify({"error":f"Invalid module '{module}'. Must be on of {sorted(VALID_MODULES)}."}), 400 
+
     stage = request.args.get("stage", default=1, type=int)
     stage = max(1, min(10, stage))
 
-    challenge = generateCombinedChallenge(stage=stage)
+    chosenModule = random.choice(["trees", "linear", "graphs"]) if moduleKey == "all" else moduleKey
+
+    if chosenModule =="trees":
+        challenge = generateCombinedChallenge(stage=stage)
+        challenge.setdefault("directive", f"Traverse the tree using {challenge.get('mode', 'inorder').upper()}!")
+    elif chosenModule == "linear":
+        mode = random.choice(["stack", "queue"])
+        challenge = generatePacketSorterChallenge(mode=mode, stage=stage)
+        challenge["directive"] = f"Sort the tree using {mode.upper()} ({'LIFO' if mode == 'stack' else 'FIFO'})!"
+    else:
+        mode = random.choice(["bfs","dfs"])
+        challenge = generatePathfinderChallenge(mode=mode, stage=stage)
+        challenge["directive"] = f"Traverse the graph using {mode.upper()} starting from {challenge.get('start','A')}!"
+
+    challenge["module"] = chosenModule
     return jsonify(challenge)
+
 
 @gameBp.route("/calculate-score", methods = ["POST"])
 def calculateScore():
     """Calculate points based on sateg cleared, remaining time and active combo streak."""
 
     data = request.get_json() or {}
-    stage = max(1, int(data.get("stage",1)))
+    stage = max(1, int(data.get("stage", 1)))
     timeLeft = max(0, float(data.get("timeLeft", 0)))
     streak = max(0, int(data.get("streak", 0)))
 
