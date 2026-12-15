@@ -1,9 +1,42 @@
 from flask import Blueprint, jsonify, request
-from backend.services.binaryTree import BinarySearchTree
-from backend.services.traversals import generateTraversalTrace
+from backend.services.trees.binaryTree import BinarySearchTree
+from backend.services.trees.traversals import generateTraversalTrace
 from backend.services.difficultyEngine import generateTreeByCount
 
 simulatorBp = Blueprint("simulator", __name__)
+
+VALID_MODULES = {"trees", "linear", "graphs"}
+
+TREE_PYTHON_CODE = {
+    "preorder": (
+        "def preorder(node):\n"
+        "       if not node:\n"
+        "           return\n"
+        "       visit(node.val)\n"
+        "       preorder(node.left)\n"
+        "       preorder(node.right)\n"
+    ),
+    "inorder": (
+        "def inorder(node):\n"
+        "       if not node:\n"
+        "           return\n"
+        "       inorder(node.left)\n"
+        "       visit(node.val)\n"
+        "       inorder(node.right)"
+    ),
+    "postorder": (
+        "def postorder(node):\n"
+        "       if not node:\n"
+        "           return\n"
+        "       postorder(node.left)\n"
+        "       postorder(node.right)\n"
+        "       visit(node.val)"
+    )
+}
+
+
+
+
 
 @simulatorBp.route("/build", methods = ["POST"])
 def buildTreee():
