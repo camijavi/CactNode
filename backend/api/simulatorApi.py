@@ -67,7 +67,7 @@ def buildTreee():
 def randomTree():
     """Generate a random balance tree for playground experimentation."""
     nodes = request.args.get("nodes", default=7, type= int)
-    nodes = max(3, min(15, nodes)) #keep between 3 and 15 nodes for visual cleanliness
+    nodes = max(3, min(15, nodes)) 
 
     bst = generateTreeByCount(nodes)
     return jsonify({
@@ -95,21 +95,3 @@ def searchNode():
     searchResult = bst.search(target)
     return jsonify(searchResult)
 
-@simulatorBp.route("/trace", methods = ["POST"])
-def traversalTrace():
-    """Generate the frame-by-frame animation script for the simulator"""
-    data = request.get_json() or {}
-    values = data.get("values", [])
-    traversal = data.get("traversal", "inorder").lower()
-
-    if traversal not in {"preorder","inorder", "postorder"}:
-        return jsonify({"error": "Invalid travesal. Must be preorder, inorder, or postorder"}), 400
-
-    bst = BinarySearchTree.fromList(values)
-    frames = generateTraversalTrace(bst.root, traversal)
-
-    return jsonify({
-        "traversal": traversal,
-        "frames": frames,
-        "totalSteps": len(frames)
-    })
