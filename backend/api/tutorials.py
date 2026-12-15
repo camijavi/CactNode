@@ -11,6 +11,7 @@ VALID_MODULES = {"trees", "linear", "graphs"}
 def getModuleTutorials(module: str):
     """Return scripted tutorials steps for the requested DS module."""
     moduleKey = module.lower()
+    # CREATE A GLOBAL MESSAGE OR ERROR MESSAGE TO AVOID REPEATING CODE
     if moduleKey not in VALID_MODULES:
         return jsonify({"error":f"Invalid module '{module}'. Must be on of {sorted(VALID_MODULES)}."}), 400
 
