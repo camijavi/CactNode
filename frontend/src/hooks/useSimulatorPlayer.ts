@@ -1,4 +1,4 @@
-import { use, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type {TraceFrame} from "../types/ds";
 
 export type PlaybackSpeed = 0.5 | 1 | 1.5 | 2 | 3;
