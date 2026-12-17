@@ -2,7 +2,7 @@ export type DSModule = 'trees' | 'graphs' | 'linkedLists';
 
 export type NodeId = string | number;
 
-export interface TreenNodeData {
+export interface TreeNodeData {
     id: NodeId;
     value: number | string;
     left?: NodeId | null;
