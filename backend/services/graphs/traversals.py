@@ -48,6 +48,7 @@ def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
 
     visited: Set[str] = {start}
     visitedOrder: List[str] = []
+    parent: Dict[str, Optional[str]] = {start: None}
     queue: deque[str] = deque([start])
     frames: List[Dict[str, Any]] = []
     step = 0
@@ -56,6 +57,7 @@ def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
         node = queue.popleft()
         visitedOrder.append(node)
         step += 1
+        pathIds, pathEdges = buildGraphPath(parent, node)
         frames.append({
             "step": step,
             "activeIds": [node],
@@ -65,6 +67,9 @@ def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
             "explanation": f"Dequeued '{node}' from collections.deque and marked it visited.",
             "codeLine": 7,
             "currentOutput": list(visitedOrder),
+            "pathIds": pathIds,
+            "highlightEdges": pathEdges,
+            "activeEdge": pathEdges[-1] if pathEdges else None,
         })
 
         for neighbor in graph.adjacency.get(node, []):
@@ -72,6 +77,7 @@ def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
                 visited.add(neighbor)
                 queue.append(neighbor)
                 step += 1
+                nPathIds, nPathEdges = buildGraphPath(parent, neighbor)
                 frames.append({
                     "step": step,
                     "activeIds": [neighbor],
@@ -81,6 +87,9 @@ def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
                     "explanation": f"Discovered unvisited neighbor '{neighbor}' from '{node}'; added to deque.",
                     "codeLine": 11,
                     "currentOutput": list(visitedOrder),
+                    "pathIds": nPathIds,
+                    "highlightEdges": nPathEdges,
+                    "activeEdges": [node,neighbor],
                 })
 
         return {
@@ -102,6 +111,7 @@ def generateDfsTrace(graph: Graph, start: str = "A") -> Dict[str, Any]:
     stack: List[str] = [start]
     frames: List[Dict[str, Any]] = []
     step = 0
+    parent = Dict[str, Optional[str]] = {start: None}
 
     while stack:
         node = stack.pop()
@@ -110,6 +120,7 @@ def generateDfsTrace(graph: Graph, start: str = "A") -> Dict[str, Any]:
         visited.add(node)
         visitedOrder.append(node)
         step += 1
+        pathIds, pathEdges = buildGraphPath(parent, node )
         frames.append({
             "step": step,
             "activeIds": [node],
@@ -119,12 +130,16 @@ def generateDfsTrace(graph: Graph, start: str = "A") -> Dict[str, Any]:
             "explanation": f"Popped '{node}' from the DFS stack and marked it visited.",
             "codeLine": 7,
             "currentOutput": list(visitedOrder),
+            "pathIds":pathIds,
+            "highlightEdges": pathEdges,
+            "activeEdge": pathEdges[-1] if pathEdges else None,
         })
 
         for neighbor in reversed(graph.adjacency.get(node,[])):
             if neighbor not in visited:
                 stack.append(neighbor)
                 step += 1
+                nPathIds, nPathEdges = buildGraphPath(parent, neighbor)
                 frames.append({
                     "step": step,
                     "activeIds": [neighbor],
@@ -134,6 +149,9 @@ def generateDfsTrace(graph: Graph, start: str = "A") -> Dict[str, Any]:
                     "explanation": f"Pushed unvisited neighbor '{neighbor}' onto the DFS stack.",
                     "codeLine": 10,
                     "currentOutput": list(visitedOrder),
+                    "pathIds": nPathIds,
+                    "highlightEdges": nPathEdges,
+                    "activeEdges": [node,neighbor],
                 })
         return {
             "mode": "dfs",
