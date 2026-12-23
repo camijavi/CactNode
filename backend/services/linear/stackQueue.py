@@ -40,7 +40,7 @@ def defaultOperations(mode: str) -> List [Dict[str, Any]]:
     ]
 
 
-def generateLinearTrace(mode: str = "stack", operations: Optional[List[Dict[str, Any]]] = None):
+def generateLinearTrace(mode: str = "stack", operations: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Simulate Stack (LIFO) or Queue (FIFO) operations and emit unified TraceFrames."""
 
     if mode not in ("stack", "queue"):
@@ -174,6 +174,12 @@ def generatePacketSorterChallenge(mode: str = "stack", stage: int = 1, seed: Opt
             nextLabelIdx += 1
             container.append(val)
             operations.append({"op": addOp, "val": None})
+        else:
+            if mode == "stack":
+                container.pop()
+            else:
+                container.popleft()
+            operations.append({"op": remOp, "val": None})
 
     expectedNext = container[-1] if mode == "stack" else container[0]
     return {
@@ -181,6 +187,9 @@ def generatePacketSorterChallenge(mode: str = "stack", stage: int = 1, seed: Opt
         "stage": stage,
         "operations": operations,
         "currentElements": list(container),
-        "prompt": f"Which element will be removed next by {remOp} ()?",
+        "prompt":(
+            + ",".join(f"{o['op']}({o['val']})" if o ["val"] is not None else f"{o['op']}()" for o in operations)
+            + f"Which element will be removed next by {remOp} ()?"
+        ),
         "expectedSequence": [expectedNext],
     }

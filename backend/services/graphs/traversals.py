@@ -27,6 +27,19 @@ DFS_PYTHON_CODE = """def dfs(graph, start):
                 if neighbor not in visited:
                     stack.append(neighbor)"""
 
+
+def buildGraphPath(parentMap: Dict[str, Optional[str]], target: str) -> tuple[List[str], List[List[str]]]:
+    """Reconstruct the path from start node to target via parent pointers."""
+    path: List[str] = []
+    seen: Set[str] = set()
+    curr: Optional[str] = target
+    while curr is not None and curr not in seen:
+        seen.add(curr)
+        path.append(curr)
+    path.reverse()
+    edges = [[path[i], path[i + 1]] for i in range(len(path) - 1)]
+    return path, edges
+
 def generateBfsTrace(graph: Graph, start: str = "A")-> Dict[str, Any]:
     """Generate unified TraceFrames for Breadth-First Search using collections.deque."""
 
