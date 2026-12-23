@@ -90,13 +90,25 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
                     f"Visiting Root Node {node.val}. Added to Pre-order output.", 
                     codeLine=4)
 
-            # recurse left
+            # 2. recurse left
             if node.left:
                 addFrame(
                     node,
                     "stepLeft",
-                    f"From Node {node.val}, traversing into Right Subtree (Node {node.right.val}).", codeLine=3)
+                    f"From Node {node.val}, traversing into Right Subtree (Node {node.right.val}).", codeLine=5, targetChild=node.left)
                 tracePreorder(node.right)
+
+            ## 3. Recurse right
+            if node.right:
+                addFrame(
+                    node,
+                    "stepRight",
+                    f"From Node{node.val}, traversing into Right Subtree (Node {node.right.val}).",
+                    codeLine=6,
+                    targetChild=node.right
+                ) 
+                tracePreorder(root)
+            currentPath.pop()
         tracePreorder(root)
 
     # --- In-order: Left -> Root -> Right ---
@@ -105,24 +117,27 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
             if not node:
                 return
 
+            currentPath.append(node.val)
             #1. Recurse Left 
-            if node.left:
-                addFrame(
-                    node,
-                    "stepLeft",
-                    f"Going left from Node {node.val} into Node {node.left.val}.",
-                    codeLine= 11
-                    )
-                traceInorder(node.val)
 
-            # 2. Visit Root
+
             outputSoFar.append(node.val)
             addFrame(
                 node,
                 "visit",
                 f"Visiting Node {node.val} (Left subtree finished). Added to In-order output.",
-                codeLine= 2
-            )
+                codeLine= 5
+                )
+            # 2. Visit Root
+            if node.left:
+                    addFrame(
+                        node,
+                        "stepLeft",
+                        f"Going left from Node {node.val} into Node {node.left.val}.",
+                        codeLine= 4,
+                        targetChild=node.left
+                        )
+                    traceInorder(node.val)
 
             # 3.Recurse Right
             if node.right:
@@ -130,11 +145,11 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
                     node,
                     "stepRight",
                     f"Going Right from Node {node.val} into Node {node.right.val}.",
-                    codeLine= 3,
+                    codeLine= 6,
+                    targetChild=node.right,
                 )
-
                 traceInorder(node.right)
-
+            currentPath.pop()
         traceInorder(root)
 
 
@@ -144,13 +159,15 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
             if not node:
                 return
 
+            currentPath.append(node.val)
             #1. Recurse Left
             if node.left:
                 addFrame(
                     node,
                     "stepLeft",
                     f"Traversing Left from Node {node.val} to Node {node.left.val}.",
-                    codeLine= 1,
+                    codeLine= 4,
+                    targetChild=node.left,
                 )
                 tracePostorder(node.left)
 
@@ -160,7 +177,8 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
                     node,
                     "stepRight",
                     f"Traversing Right from Node {node.val} to Node {node.right.val}.",
-                    codeLine= 2,
+                    codeLine= 5,
+                    targetChild=node.right,
                 )
 
                 tracePostorder(node.right)
@@ -171,8 +189,12 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
                 node,
                 "Visit",
                 f"Visit Node {node.val} (Both subtrees visited). Added to Post-order output.",
-                codeLine= 3 
+                codeLine= 6 
             )
+
+        tracePostorder(root)
+
+    return frames
             
 
 
@@ -228,8 +250,9 @@ def treeFrame(
         output,
         pathIds: Optional[List[int]] = None,
         highlightEdges: Optional[List[int]] = None,
-        activeEdeges: Optional[List[int]] = None
-) -> Dict[str, Any]: frame: Dict[str, Any] = {
+        activeEdge: Optional[List[int]] = None
+) -> Dict[str, Any]: 
+    frame: Dict[str, Any] = {
     "step": step,
     "activeNode": active,
     "action": action,
@@ -237,5 +260,176 @@ def treeFrame(
     "codeLine": codeLine,
     "outputSoFar": list(output),
 }
-    if pathIds is not
+    if pathIds is not None:
+        frame["pathIds"] = list(pathIds)
+    if highlightEdges is not None:
+        frame[highlightEdges] = list(highlightEdges)
+    if activeEdge is not None:
+        frame["activeEdge"] = list(activeEdge)
+    return frame
+
+
+
+def generateLevelOrderTrace(root: Optional[TreeNode]) -> List[Dict[str, Any]]:
+    """Breadth-first (level-order) travesarl trace using collections.deque"""
+
+    if not root:
+        return[]
+    from collections import deque
+
+    frames: List[Dict[str, Any]] = []
+    output: List[int] = []
+    parentMap: Dict[int, Optional[int]] = {root.val: None}
+
+    def pathFor(val: int) -> List[int]:
+        p: List [int] = []
+        curr: Optional[int] = val
+        while curr is not None:
+            p.append(curr)
+            curr = parentMap.get(curr)
+        p.reverse()
+        return p
+
+    queue = deque([root])
+    while queue:
+        node = queue.popleft()
+        output.append(node.val)
+        pIds = pathFor(node.val)
+        pEdges = [[pIds[i], pIds[i]] for i in range(len(pIds)-1) ]
+        frames.append(treeFrame(
+            len(frames) + 1, node.val, "visit",
+            f"Dequeue Node {node.val} and visited it. Added to Level-order output.",7,output,
+            pathIds=pIds,
+            highlightEdges=pEdges,
+            activeEdge=pEdges[-1] if pEdges else None
+        ))
+        for child, side, line in ((node.left), "left", 9), (node.right, "right", 11):
+            if child:
+                parentMap[child.val] = node.val
+                queue.append(child)
+                edge = [node.val, child.val]
+                frames.append(treeFrame(
+                    len(frames) + 1, node.val, f"enqueue_{side}",
+                    f"Enqueued {side} child {child.val} of Node {node.val}.", line, output,
+                    pathIds=pIds,
+                    highlightEdges=pEdges + [edge],
+                    activeEdge=edge,
+                ))
+    return frames
+
+def generateSearchTrace(root: Optional[TreeNode], target: int) -> List[Dict[str, Any]]:
+    """BST search trace: follows a single root-to-leaf path comparing against target"""
+    frames: List[Dict[str, Any]] = []
+    path: List[int] = []
+    node = root
+    while node:
+        path.append(node.val)
+        pEdges = [[path[i], path[i + 1]] for i in range(len(path) - 1)]
+        if target == node.val:
+            frames.append(treeFrame(
+                len(frames) + 1, node.val, "found",
+                f"{target} == {node.val}. Target found after {len(path)} comparison(s)!", 4, path,
+                pathIds = path,
+                highlightEdges= pEdges,
+                activeEdge=pEdges[-1] if pEdges else None,
+            ))
+            return frames
+        if target < node.val:
+            nextEdge = [node.val, node.left.val] if node.left else None
+            frames.append(treeFrame(
+                len(frames) + 1, node.val, "stepLeft",
+                f"{target} < {node.val}, so the target can only be in the LEFT subtree.", 6, path,
+                pathIds=path,
+                highlightEdges=pEdges + ([nextEdge] if nextEdge else []),
+                activeEdge=nextEdge,
+            ))
+            node = node.left
+        else:
+            nextEdge = [node.val, node.right.val] if node.right else None
+            frames.append(treeFrame(
+                len(frames)  + 1, node.val, "stepRight",
+                f"{target} > {node.val}, so the target can only be in the RIGHT subtree.", 8, path,
+                pathIds= path,
+                highlightEdges=pEdges + ([nextEdge] if nextEdge else []),
+                activeEdge= nextEdge,
+            ))
+            node = node.right
+    pEdges = [[path[i], path[i + 1]] for i in range(len(path)-1)]
+    frames.append(treeFrame(
+        len(frames) + 1, None, "notFound",
+        f"Reached an empty child pointer. {target} is not in the tree.", 9, path,
+        pathIds= path,
+        highlightEdges=pEdges,
+        activeEdge= None,
+    ))
+    return frames
+
+
+def generateInsertTrace(root: Optional[TreeNode], value: int) -> List[Dict[str,Any]]:
+    """BST insert trace: walks down to the empty slot where `value`belongs."""
+    frames: List[Dict[str, Any]] = []
+    path: List[int] = []
+    if root is None:
+        frames.append(treeFrame(
+            1, value, "insertRoot", f"Tree is empty. {value} becomes the root.", 3, [value],
+            pathIds=[value], highlightEdges=[], activeEdge=None,
+        ))
+        return frames
+
+    node = root
+    while node:
+        path.append(node.val)
+        pEdges = [[path[i], path[i]] for i in range(len(path) - 1)]
+        if value < node.val:
+            if node.left is None:
+                fullPath = path  + [value]
+                fullEdges = pEdges + [[node.val, value]]
+                frames.append(treeFrame(
+                    len(frames) + 1, value, "insertLeft"
+                    f"{value} < {node.val} and the left slot is empty. Inserted {value} as its LEFT child.",
+                    8, fullPath,
+                    pathIds= fullPath,
+                    highlightEdges=fullEdges,
+                    activeEdge=[node.val, value],
+                ))
+                return frames
+            nextEdge = [node.val, node.left.val]
+            frames.append(treeFrame(
+                len(frames) + 1, node.val, "stepLeft", f"{value} < {node.val}, moving LEFT.", 9, path,
+                pathIds= path,
+                highlightEdges=pEdges + [nextEdge],
+                activeEdge=nextEdge,
+            ))
+            node = node.left
+        elif value > node.val:
+            if node.right is None:
+                fullPath = path + [value]
+                fullEdges = pEdges + [[node.val, value]]
+                frames.append(treeFrame(
+                    len(frames) + 1, value, "insertRight",
+                    f"{value} > {node.val} and the right slot is empty. Inserted {value} as its RIGHT child.",
+                    12, fullPath,
+                    pathIds=fullPath,
+                    highlightEdges=fullEdges,
+                    activeEdge= [node.val, value],
+                ))
+                return frames
+            nextEdge = [node.val, node.right.val]
+            frames.append(treeFrame(
+                len(frames) + 1, node.val, "stepRight", f"{value} > {node.val}, moving RIGHT.", 13, path,
+                pathIds=path,
+                highlightEdges=pEdges + [nextEdge],
+                activeEdge=nextEdge,
+            ))
+            node = node.right
+        else:
+            frames.append(treeFrame(
+                len(frames) + 1, node.val, "duplicate",
+                f"{value} value already exists in the tree. BSTs ignore duplicates.", 15, path,
+                pathIds= path,
+                highlightEdges=pEdges,
+                activeEdge=pEdges[-1] if pEdges else None,
+            ))
+            return frames
+    return frames
 
