@@ -3,7 +3,6 @@ from backend.services.trees.binaryTree import TreeNode
 
 def getPreorder(root: Optional[TreeNode]) -> List[int]:
     """Pre-order Traversal: Root -> Left -> Right"""
-
     result: List[int] = []
 
     def traverse(node: Optional[TreeNode]):
@@ -18,7 +17,6 @@ def getPreorder(root: Optional[TreeNode]) -> List[int]:
 
 def getInorder(root: Optional[TreeNode]) -> List[int]:
     """In-order Traversal: Left -> Root -> Right (Sorted order in BST)"""
-
     result: List[int] = []
 
     def traverse(node: Optional[TreeNode]):
@@ -41,33 +39,41 @@ def getPostOrder(root: Optional[TreeNode]) -> List[int]:
         traverse(node.left)
         traverse(node.right)
         result.append(node.val)
+
     traverse(root)
     return result
 
 def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List[Dict[str, Any]]:
-    """
-    Generate an animation tarce (frame-by-frame) for simulator
-    Each frame contains the active node, explanation, pseudocode line and output state
-    """
+    """Generate an animation trace for the simulator."""
 
     if not root:
-        return[]
+        return []
 
     traversalType = traversalType.lower()
-    frames: List[Dict[str,Any]] = []
+    frames: List[Dict[str, Any]] = []
     outputSoFar: List[int] = []
+    currentPath: List[int] = []
 
-    def addFrame(node: TreeNode, action: str, explanation: str, codeLine: int):
-       frames.append(
-           {
-               "step": len(frames) + 1,
-               "activeNode": node.val,
-               "action": action,
-               "explanation": explanation,
-               "codeLine": codeLine,
-               "outputSoFar": list(outputSoFar),
-           }
-       )
+    def addFrame(node: TreeNode, action: str, explanation: str, codeLine: int, targetChild: Optional[TreeNode] = None):
+        pathEdges: List[List[int]] = None
+        if targetChild is not None:
+           edge = [node.val, targetChild.val]
+           pathEdges.append(edge)
+           activeEdge = edge
+        elif pathEdges:
+           activeEdge = pathEdges[-1]
+       
+        frames.append({
+            "step": len(frames) + 1,
+            "activeNode": node.val,
+            "action": action,
+            "explanation": explanation,
+            "codeLine": codeLine,
+            "outputSoFar": list(outputSoFar),
+            "pathIds": list(currentPath),
+            "highlightEdges": pathEdges,
+            "activeEdge": activeEdge,
+        })
 
     # --- Pre-order: Root -> Left -> Right ---
 
@@ -76,12 +82,20 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
             if not node:
                 return
 
+            currentPath.append(node.val)
             #1. Visit Root
             outputSoFar.append(node.val)
-            addFrame(node, "visit", f"Visiting Root Node {node.val}. Added to Pre-order output.", codeLine=1)
+            addFrame(node,
+                    "visit",
+                    f"Visiting Root Node {node.val}. Added to Pre-order output.", 
+                    codeLine=4)
 
+            # recurse left
             if node.left:
-                addFrame(node, "stepLeft", f"From Node {node.val}, traversing into Right Subtree (Node {node.right.val}).", codeLine=3)
+                addFrame(
+                    node,
+                    "stepLeft",
+                    f"From Node {node.val}, traversing into Right Subtree (Node {node.right.val}).", codeLine=3)
                 tracePreorder(node.right)
         tracePreorder(root)
 
@@ -161,4 +175,67 @@ def generateTraversalTrace(root: Optional[TreeNode], traversalType: str) -> List
             )
             
 
+
+#Extra simulator traces: level order (bfs), bst search and bst insert
+
+LEVEL_ORDER_PYTHON_CODE = (
+    "from collections import deque\n"
+    "\n"
+    "def levelOrder(root):\n"
+    "       queue = deque([root])\n"
+    "       visit(node.val)\n"
+    "       if node.left:\n"
+    "           queue.append(node.left)\n"
+    "       if node.right:\n"
+    "           queue.append(node.right)"
+)
+
+SEARCH_PYTHON_CODE = (
+    "def search(node, target):\n"
+    "   while node:\n"
+    "       if target == node.val:\n"
+    "           return node\n"
+    "       elif target < node.val:\n"
+    "           node = node.left\n"
+    "       else:\n"
+    "           node = node.right\n"
+    "   return None"
+)
+
+INSER_PÝTHON_CODE = (
+    "def insert(root, val):\n"
+    "   if not root:\n"
+    "       return TreeNode(val)\n"
+    "   node = root\n"
+    "   while True:\n"
+    "       if val < node.val:\n"
+    "           if not node.left:\n"
+    "               node.left = TreeNode(val); return root\n"
+    "       elif val > node.val:\n"
+    "           if not node.right:\n"
+    "               node.right = TreeNode(val); return root\n"
+    "           node = node.right\n"
+    "       else:\n"
+    "           return root # duplicates are ignored"
+)
+
+def treeFrame(
+        step: int,
+        active,
+        action: str,
+        explanation: str,
+        codeLine: int,
+        output,
+        pathIds: Optional[List[int]] = None,
+        highlightEdges: Optional[List[int]] = None,
+        activeEdeges: Optional[List[int]] = None
+) -> Dict[str, Any]: frame: Dict[str, Any] = {
+    "step": step,
+    "activeNode": active,
+    "action": action,
+    "explanation": explanation,
+    "codeLine": codeLine,
+    "outputSoFar": list(output),
+}
+    if pathIds is not
 
