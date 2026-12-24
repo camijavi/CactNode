@@ -309,7 +309,7 @@ def generateLevelOrderTrace(root: Optional[TreeNode]) -> List[Dict[str, Any]]:
                 queue.append(child)
                 edge = [node.val, child.val]
                 frames.append(treeFrame(
-                    len(frames) + 1, node.val, f"enqueue_{side}",
+                    len(frames) + 1, node.val, f"enqueue{side.capitalize()}",
                     f"Enqueued {side} child {child.val} of Node {node.val}.", line, output,
                     pathIds=pIds,
                     highlightEdges=pEdges + [edge],
