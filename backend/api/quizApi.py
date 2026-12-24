@@ -30,7 +30,7 @@ def getChallenge(module: str):
     if mode not in MODULE_MODES[moduleKey]:
         return jsonify({
             "error":f"Invalid mode '{mode}' for {moduleKey}. Choose from {sorted(MODULE_MODES[moduleKey])}."
-        })
+        }), 400
 
     stage = request.args.get("stage", default=1, type=int)
     stage = max(1, min(10, stage))
@@ -52,7 +52,7 @@ def getChallenge(module: str):
 def validateSequence():
     """Validate a submitted sequence against expected traversal order."""
 
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     expected = data.get("expected", [])
     userSequence = data.get("userSequence", [])
 

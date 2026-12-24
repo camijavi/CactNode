@@ -27,14 +27,19 @@ def getRound(module:str):
     elif chosenModule == "linear":
         mode = random.choice(["stack", "queue"])
         challenge = generatePacketSorterChallenge(mode=mode, stage=stage)
-        challenge["directive"] = f"Sort the tree using {mode.upper()} ({'LIFO' if mode == 'stack' else 'FIFO'})!"
+        challenge["directive"] = f"Sort all packets using {mode.upper()} ({'LIFO' if mode == 'stack' else 'FIFO'})!"
     else:
         mode = random.choice(["bfs","dfs"])
         challenge = generatePathfinderChallenge(mode=mode, stage=stage)
-        challenge["directive"] = f"Traverse the graph using {mode.upper()} starting from {challenge.get('start','A')}!"
+        challenge["directive"] = (
+            f"Traverse the graph using {mode.upper()} starting from"
+            f"{challenge.get('startNode', challenge.get('start', 'A'))}!"
+        )
 
     challenge["module"] = chosenModule
+    challenge.setdefault("timeLimit", max(12, 40 - stage * 3))
     return jsonify(challenge)
+ 
 
 
 @gameBp.route("/calculate-score", methods = ["POST"])
@@ -42,12 +47,14 @@ def calculateScore():
     """Calculate points based on sateg cleared, remaining time and active combo streak."""
 
     data = request.get_json() or {}
-    stage = max(1, int(data.get("stage", 1)))
-    timeLeft = max(0, float(data.get("timeLeft", 0)))
-    streak = max(0, int(data.get("streak", 0)))
+    try:
+        stage = max(1, int(data.get("stage", 1)))
+        timeLeft = max(0, float(data.get("timeLeft", 0)))
+        streak = max(0, int(data.get("streak", 0)))
+    except(ValueError, TypeError):
+        return jsonify({"error": "'stage', 'timeLeft' and 'streak' must be numbers."}), 400
 
     #Scoring formula
-
     basePoints = stage * 100
     timeBonus = int(timeLeft * 15)
     multiplier = min(3.0, 1.0 + (streak * 0.2))
