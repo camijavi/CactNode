@@ -224,7 +224,7 @@ SEARCH_PYTHON_CODE = (
     "   return None"
 )
 
-INSER_PÝTHON_CODE = (
+INSER_PYTHON_CODE = (
     "def insert(root, val):\n"
     "   if not root:\n"
     "       return TreeNode(val)\n"
