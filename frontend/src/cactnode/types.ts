@@ -8,11 +8,11 @@ export type CactNodeExpression =
     | 'gentle'
     | 'excited'
     | 'wink'
-    | ' surprised'
-    | ' focused'
-    | ' confused'
+    | 'surprised'
+    | 'focused'
+    | 'confused'
     | 'proud'
-    | 'spleepy'
+    | 'sleepy'
     | 'nervous'
 
 
@@ -60,6 +60,7 @@ export interface ExpressionCatalogEntry {
     label: string;
     tagLine: string;
 }
+
 
 export interface CactNodeCharacterProps {
     pose?: CactNodePose;
