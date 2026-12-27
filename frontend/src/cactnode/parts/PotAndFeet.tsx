@@ -21,13 +21,13 @@ export function GroundShadow({
       cy={cy}
       rx={rx}
       ry={ry}
-      fillOpacity={P.groundShadow}
+      fill={P.groundShadow}
       opacity={0.72}
     />
   );
 }
 
-interface PivotFeedProps {
+interface PivotFeetProps {
   idPrefix: string;
   showCollars?: boolean;
   offsetX?: number;
@@ -35,96 +35,101 @@ interface PivotFeedProps {
   highlighted?: boolean;
 }
 
-export function PivotFeed({
+/**
+ * Dual green capsule pivot feet emerging cleanly from the modular pot base.
+ */
+export function PivotFeet({
   idPrefix,
   showCollars = false,
   offsetX = 0,
   offsetY = 0,
   highlighted = false,
-}: PivotFeedProps) {
-  <g
-    className="cn-rig-feet"
-    data-rig-part="feet"
-    transform={
-      offsetX || offsetY ? `translate(${offsetX}, ${offsetY})` : undefined
-    }
-  >
-    {/* Left Pivot Foot (outer rig wrapper avoids CSS/SVG transform override) */}
-    <g className="cn-rig-foot-left" data-rig-part="foot-left">
-      <g transform="translate(111, 240) rotate(5)">
-        <path
-          d="M -8.5 -4 L 8.5 -4 L 9.5 13 C 9.5 20.5 4.5 23.5 0 23.5 C -4.5 23.5 -9.5 20.5 -9.5 13 Z"
-          fill={`url(#${idPrefix}-cactus-limb)`}
-          stroke={highlighted ? P.pythonYellow : P.outline}
-          strokeWidth={highlighted ? 3.4 : M.strokeWidth}
-          strokeLinejoin="round"
-        />
-        <path
-          d="M -3.5 0 L -3.5 17"
-          stroke={P.mintHighlight}
-          strokeWidth={2}
-          strokeLinecap="round"
-          opacity={0.7}
-        />
-        <path
-          d="M 2.5 -1 L 2.8 18"
-          stroke={P.cactusRib}
-          strokeWidth={1.3}
-          strokeLinecap="round"
-          opacity={0.65}
-        />
-        {showCollars && (
-          <ellipse
-            cx={0}
-            cy={-4}
-            rx={9.5}
-            ry={3.2}
-            fill={P.cactusMid}
-            stroke={P.outline}
-            strokeWidth={2}
+}: PivotFeetProps) {
+  return (
+    <g
+      className="cn-rig-feet"
+      data-rig-part="feet"
+      transform={
+        offsetX || offsetY ? `translate(${offsetX}, ${offsetY})` : undefined
+      }
+    >
+      {/* Left Pivot Foot (outer rig wrapper avoids CSS/SVG transform override) */}
+      <g className="cn-rig-foot-left" data-rig-part="foot-left">
+        <g transform="translate(111, 240) rotate(5)">
+          <path
+            d="M -8.5 -4 L 8.5 -4 L 9.5 13 C 9.5 20.5 4.5 23.5 0 23.5 C -4.5 23.5 -9.5 20.5 -9.5 13 Z"
+            fill={`url(#${idPrefix}-cactus-limb)`}
+            stroke={highlighted ? P.pythonYellow : P.outline}
+            strokeWidth={highlighted ? 3.4 : M.strokeWidth}
+            strokeLinejoin="round"
           />
-        )}
+          <path
+            d="M -3.5 0 L -3.5 17"
+            stroke={P.mintHighlight}
+            strokeWidth={2}
+            strokeLinecap="round"
+            opacity={0.7}
+          />
+          <path
+            d="M 2.5 -1 L 2.8 18"
+            stroke={P.cactusRib}
+            strokeWidth={1.3}
+            strokeLinecap="round"
+            opacity={0.65}
+          />
+          {showCollars && (
+            <ellipse
+              cx={0}
+              cy={-4}
+              rx={9.5}
+              ry={3.2}
+              fill={P.cactusMid}
+              stroke={P.outline}
+              strokeWidth={2}
+            />
+          )}
+        </g>
       </g>
-    </g>
 
-    {/* Right Pivot Foot */}
-    <g className="cn-rig-foot-right" data-rig-part="foot-right">
-      <g transform="translate(149, 240) rotate(-5)">
-        <path
-          d="M -8.5 -4 L 8.5 -4 L 9.5 13 C 9.5 20.5 4.5 23.5 0 23.5 C -4.5 23.5 -9.5 20.5 -9.5 13 Z"
-          fill={`url(#${idPrefix}-cactus-limb)`}
-          stroke={highlighted ? P.pythonYellow : P.outline}
-          strokeWidth={highlighted ? 3.4 : M.strokeWidth}
-          strokeLinejoin="round"
-        />
-        <path
-          d="M -3.2 0 L -3.2 17"
-          stroke={P.mintHighlight}
-          strokeWidth={2}
-          strokeLinecap="round"
-          opacity={0.7}
-        />
-        <path
-          d="M 2.8 -1 L 3 18"
-          stroke={P.cactusRib}
-          strokeWidth={1.3}
-          strokeLinecap="round"
-          opacity={0.65}
-        />
-        {showCollars && (
-          <ellipse
-            cx={0}
-            cy={-4}
-            rx={9.5}
-            ry={3.2}
-            fill={P.cactusMid}
-            stroke={P.outline}
-            strokeWidth={2}
+      {/* Right Pivot Foot */}
+      <g className="cn-rig-foot-right" data-rig-part="foot-right">
+        <g transform="translate(149, 240) rotate(-5)">
+          <path
+            d="M -8.5 -4 L 8.5 -4 L 9.5 13 C 9.5 20.5 4.5 23.5 0 23.5 C -4.5 23.5 -9.5 20.5 -9.5 13 Z"
+            fill={`url(#${idPrefix}-cactus-limb)`}
+            stroke={highlighted ? P.pythonYellow : P.outline}
+            strokeWidth={highlighted ? 3.4 : M.strokeWidth}
+            strokeLinejoin="round"
           />
-        )}
+          <path
+            d="M -3.2 0 L -3.2 17"
+            stroke={P.mintHighlight}
+            strokeWidth={2}
+            strokeLinecap="round"
+            opacity={0.7}
+          />
+          <path
+            d="M 2.8 -1 L 3 18"
+            stroke={P.cactusRib}
+            strokeWidth={1.3}
+            strokeLinecap="round"
+            opacity={0.65}
+          />
+          {showCollars && (
+            <ellipse
+              cx={0}
+              cy={-4}
+              rx={9.5}
+              ry={3.2}
+              fill={P.cactusMid}
+              stroke={P.outline}
+              strokeWidth={2}
+            />
+          )}
+        </g>
       </g>
     </g>
-  </g>;
+  );
 }
 
 interface ModularPotProps {
@@ -132,6 +137,10 @@ interface ModularPotProps {
   highlighted?: boolean;
 }
 
+/**
+ * Back rim & dark inner cavity of the terracotta pot (layered BEHIND Segment [2]
+ * so the bottom cactus capsule visually seats inside the pot opening).
+ */
 export function ModularPotBack({
   highlighted = false,
 }: {
@@ -156,6 +165,9 @@ export function ModularPotBack({
   );
 }
 
+/**
+ * Front collar rim & tapered terracotta pot body (layered IN FRONT OF Segment [2]).
+ */
 export function ModularPotFront({
   idPrefix,
   highlighted = false,
