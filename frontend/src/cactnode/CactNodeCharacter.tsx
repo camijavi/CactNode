@@ -126,3 +126,208 @@ function getViewBox(
       return "44 24 172 252";
   }
 }
+
+export function CactNodeCharacter({
+  pose,
+  expression,
+  view = "front",
+  motion = "none",
+  mood,
+  size = 160,
+  animated = true,
+  showIndices,
+  showProps,
+  compact = false,
+  codeSnippet = "list.append(node)",
+  thoughtText = "IndexError?",
+  successText = "Success!",
+  tabletCode = "[0, 1, 2, 3]",
+  className = "",
+  ariaLabel = "CactNode mascot",
+}: CactNodeCharacterProps) {
+  const rawId = useId();
+  const idPrefix = `cn-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  ``;
+
+  const resolvedPose: CactNodePose =
+    pose ?? (mood ? mapMoodToPose(mood) : "idle");
+  const resolvedExpression = expression ?? getPoseExpression(resolvedPose);
+  const resolvedMotion: CactNodeMotion = animated && !compact ? motion : "none";
+  const isTurnaroundview = view !== "front";
+  const resolvedShowIndices =
+    compact || isTurnaroundview
+      ? false
+      : (showIndices ?? resolvedPose === "hero");
+  const resolvedShowProps =
+    compact || isTurnaroundview
+      ? false
+      : (showProps ?? resolvedPose !== "neutral");
+  const showSpines = !compact;
+
+  const arms = getArmVariants(resolvedPose, resolvedShowProps, resolvedMotion);
+  const viewBox = getViewBox(
+    resolvedPose,
+    resolvedShowProps,
+    compact,
+    resolvedMotion,
+    isTurnaroundview,
+  );
+  const [, , vbW, vbH] = viewBox.split("").map(Number);
+  const renderedWidth = Math.round(size * (vbW / vbH));
+
+  const rootClasses = [
+    "cactnode-svg",
+    `cactnode-pose-${resolvedPose}`,
+    `cactnode-expr-${resolvedExpression}`,
+    `cactnode-motion-${resolvedMotion}`,
+    animated && !compact ? "cactnode-animated" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join("");
+
+  if (isTurnaroundview) {
+    return (
+      <svg
+        width={renderedWidth}
+        height={size}
+        viewBox={viewBox}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={rootClasses}
+        role="img"
+        aria-label={ariaLabel}
+      >
+        <CactusDefs idPrefix={idPrefix} />
+        <CactNodeTurnaroundFigure
+          view={view}
+          idPrefix={idPrefix}
+          expression={resolvedExpression}
+        />
+      </svg>
+    );
+  }
+
+  const leftArmOnTop = resolvedPose === "thinking" && resolvedMotion === "none";
+  const rightArmOnTop =
+    resolvedPose === "thinking" && resolvedMotion === "none";
+
+  return (
+    <svg
+      width={renderedWidth}
+      height={size}
+      viewBox={viewBox}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={rootClasses}
+      role="img"
+      aria-label={ariaLabel}
+    >
+      <CactusDefs idPrefix={idPrefix} />
+
+      {resolvedPose === "teaching" &&
+        resolvedShowProps &&
+        resolvedMotion === "none" && (
+          <TeachingChalkboard codeSnippet={codeSnippet} />
+        )}
+
+      <g className="cn-rig-patrol-front" data-rig-part="patrol">
+        <GroundShadow />
+
+        {/* Animated Rig Root (breathes / walks / jumps from ground anchor) */}
+        <g className="cn-rig-root" data-rig-part="root">
+          <PivotFeet idPrefix={idPrefix} />
+          <ModularPotBack />
+
+          <Segment2Bottom
+            idPrefix={idPrefix}
+            showIndex={resolvedShowIndices}
+            showSpines={showSpines}
+          />
+
+          <ModularPotFront idPrefix={idPrefix} />
+
+          {!leftArmOnTop && (
+            <LeftArm
+              idPrefix={idPrefix}
+              variant={arms.left}
+              showSpines={showSpines}
+            />
+          )}
+
+          {resolvedPose === "hero" && resolvedShowProps ? (
+            <g
+              className="cn-rig-arm-right-tablet"
+              data-rig-part="arm-right-tablet"
+            >
+              <RightArm
+                idPrefix={idPrefix}
+                variant="holdTablet"
+                showSpines={showSpines}
+              />
+              <InteractiveCodeTablet code={tabletCode} />
+              <TabletGripHand idPrefix={idPrefix} />
+            </g>
+          ) : (
+            !rightArmOnTop && (
+              <RightArm
+                idPrefix={idPrefix}
+                variant={arms.right}
+                showSpines={showSpines}
+              />
+            )
+          )}
+
+          <Segment1Middle
+            idPrefix={idPrefix}
+            showIndex={resolvedShowIndices}
+            showSpines={showSpines}
+          />
+
+          <g className="cn-rig-head" data-rig-part="head-group">
+            <Segment0Head
+              idPrefix={idPrefix}
+              showIndex={resolvedShowIndices}
+              showSpines={showSpines}
+            />
+            <FaceAndGlasses
+              idPrefix={idPrefix}
+              expression={resolvedExpression}
+            />
+            <StarFlower idPrefix={idPrefix} />
+          </g>
+
+          <PythonBowtie idPrefix={idPrefix} />
+
+          {leftArmOnTop && (
+            <LeftArm
+              idPrefix={idPrefix}
+              variant={arms.left}
+              showSpines={showSpines}
+            />
+          )}
+          {rightArmOnTop && (
+            <RightArm
+              idPrefix={idPrefix}
+              variant={arms.right}
+              showSpines={showSpines}
+            />
+          )}
+        </g>
+      </g>
+
+      {/* Foreground Contextual Pose Overlays */}
+      {resolvedPose === "idle" &&
+        resolvedShowProps &&
+        resolvedMotion === "none" && <IdleMotionLines />}
+      {resolvedPose === "thinking" &&
+        resolvedShowProps &&
+        resolvedMotion === "none" && (
+          <ThinkingOverlays thoughtText={thoughtText} />
+        )}
+      {resolvedPose === "success" && resolvedShowProps && (
+        <SuccessOverlays successText={successText} />
+      )}
+    </svg>
+  );
+}
