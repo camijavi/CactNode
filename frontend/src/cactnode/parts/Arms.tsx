@@ -1,11 +1,10 @@
 import { CACTNODE_PALETTE as P, RIG_METRICS as M } from "../tokens";
 
-export type LeftArVariant =
+export type LeftArmVariant =
   | "waveHero"
   | "neutralDown"
-  | "scratchHead"
-  | "cheerUp"; //twice reference :)
-
+  | "scratcHead"
+  | "cheerUp";
 export type RightArmVariant =
   | "holdTablet"
   | "neutralDown"
@@ -16,11 +15,14 @@ export type RightArmVariant =
 
 interface LeftArmProps {
   idPrefix: string;
-  variant: LeftArVariant;
+  variant: LeftArmVariant;
   showSpines?: boolean;
   highlighted?: boolean;
 }
 
+/**
+ * Viewer's Left Capsule Arm — pivoted at the left shoulder (92, 136).
+ */
 export function LeftArm({
   idPrefix,
   variant,
@@ -69,7 +71,7 @@ export function LeftArm({
     );
   }
 
-  if (variant === "scratchHead") {
+  if (variant === "scratcHead") {
     return (
       <g className="cn-rig-arm-left" data-rig-part="arm-left">
         {showSpines && (
@@ -126,7 +128,7 @@ export function LeftArm({
     );
   }
 
-  // Default: 'neutral-down' (Turnaround A-pose / Idle left / Teaching left)
+  // Default: 'neutralDown' (Turnaround A-pose / Idle left / Teaching left)
   return (
     <g className="cn-rig-arm-left" data-rig-part="arm-left">
       {showSpines && (
@@ -161,6 +163,9 @@ interface RightArmProps {
   highlighted?: boolean;
 }
 
+/**
+ * Viewer's Right Capsule Arm — pivoted at the right shoulder (168, 136).
+ */
 export function RightArm({
   idPrefix,
   variant,
@@ -317,7 +322,7 @@ export function RightArm({
     );
   }
 
-  // Default: 'neutral-down'
+  // Default: 'neutralDown'
   return (
     <g className="cn-rig-arm-right" data-rig-part="arm-right">
       {showSpines && (
@@ -345,6 +350,9 @@ export function RightArm({
   );
 }
 
+/**
+ * Rounded green cactus paw wrapping onto the right edge of the Hero Interactive Code Tablet.
+ */
 export function TabletGripHand({
   idPrefix,
   highlighted = false,
