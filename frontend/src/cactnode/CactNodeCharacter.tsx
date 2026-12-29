@@ -82,3 +82,47 @@ function getArmVariants(
       return { left: "neutralDown", right: "neutralDown" };
   }
 }
+
+function getViewBox(
+  pose: CactNodePose,
+  showProps: boolean,
+  compact: boolean,
+  motion: CactNodeMotion,
+  isTurnaroundview: boolean,
+): string {
+  if (compact) {
+    return "44 24 172 248";
+  }
+  if (isTurnaroundview) {
+    return motion === "jump" || motion == "walkAround" || motion === "nervous"
+      ? "22 -4 216 286"
+      : "44 20 172 256";
+  }
+
+  if (motion === "jump" || motion === "walkAround" || motion === "nervous") {
+    if (pose === "hero" && showProps) return "18 -6 238 286";
+    return "22 -6 216 286";
+  }
+
+  if (!showProps) {
+    if (pose === "hero" || pose === "success") return "38 22 184 252";
+    if (pose === "idle") return "42 22 184 252";
+    return "44 24 172 252";
+  }
+
+  switch (pose) {
+    case "hero":
+      return "32 22 208 252";
+    case "teaching":
+      return "44 18 250 256";
+    case "thinking":
+      return "34 10 240 264";
+    case "success":
+      return "32 14 240 260";
+    case "idle":
+      return "44 22 190 252";
+    case "neutral":
+    default:
+      return "44 24 172 252";
+  }
+}
