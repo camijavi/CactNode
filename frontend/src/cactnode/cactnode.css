@@ -1,0 +1,1227 @@
+.cactnode-svg{
+    overflow: visible;
+    user-select: none;
+}
+
+.cactnode-svg [data-rig-part] {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+
+/*core pose keyframes :o */
+
+@keyframes cn-breathe-body {
+    0%,
+    100% {
+        transform: translateY(0px) scaleY(1) scaleX(1);
+    }
+    50% {
+        transform: translateY(-2.4px) scaleY(1.018) scaleX(0.99);
+    }
+}
+
+@keyframes cn-shadow-breathe {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-11deg);
+    }
+    50% {
+        transform: rotate((4deg));
+    }
+    75% { transform: rotate(-9deg);}
+}
+
+@keyframes cn-wave-right {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-4deg);
+    }
+    50% {transform: rotate((-4deg));}
+    75% {
+        transform: rotate(9deg);
+    }
+}
+
+@keyframes cn-flower-sway {
+    0%,
+    100% { transform:rotate(0deg);}
+    50% {transform:rotate(7deg);}
+}
+
+@keyframes cn-flower-celebrate {
+    0%,
+    100% { transform: rotate(0deg) scale(1);}
+    30% {transform: rotate(16deg) scale(1.1);}
+    65% {transform: rotate(-10deg) scale(1.04);}
+}
+
+@keyframes cn-pointer-tap {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    40% {transform: rotate(-5.5deg);}
+    70% {transform:rotate(2.5deg);} 
+}
+
+@keyframes cn-teach-head {
+    0%,
+    100% {transform:rotate(0deg);}
+    50% {transform: rotate(2.8deg);}
+}
+
+@keyframes cn-think-head {
+    0%,
+    100% {transform:rotate(-2.5deg);}
+    50% {transform: rotate(2.5deg);}
+}
+
+@keyframes cn-think-scratch {
+    0%,
+    100% {transform: rotate(0deg);}
+    50% {transform: rotate(-4.5deg);}
+}
+
+@keyframes cn-float-soft {
+    0%,
+    100% {transform: translateY(0px);}
+    50% {transform: translateY(-4px);}
+}
+
+@keyframes cn-success-hop {
+    0%, 
+    100% {transform: translateY(0px) scaleY(1) scaleX(1);}
+    18% {transform: translateY(2px) scaleY(0.95) scaleX(1.04);}
+    45% { transform: translateY(-10px) scaleY(1.04) scaleX(0.97);}
+    70% {transform: translateY(1px) scale(0.97) scaleX(1.02);}
+}
+
+@keyframes cn-succes-shadow {
+    0%,
+    100% {
+        transform: scaleX(1);
+        opacity: 0.72;
+    }
+    45% {transform: scaleX(0.76);
+    opacity: 0.38;}
+}
+
+@keyframes cn-cheer-left {
+    0%,
+    100% {transform: rotate(0deg);}
+    45% {transform: rotate(-9deg);}
+}
+
+@keyframes cn-cheer-right {
+    0%,
+    100% {transform: rotate(0deg);}
+    45% {transform: rotate(9deg);}
+}
+
+@keyframes cn-confetti-dance {
+    0%,
+    100% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-5px) scale(1.04);
+        opacity: 0.92;
+    }
+}
+
+@keyframes cn-motion-lines {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes cn-table-blob{
+    0%,
+    100% {
+        transform: translateY(0px);
+        opacity: 0.45;
+    }
+    50% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* locomotion keyframes (all views)*/
+@keyframes cn-walk-boy {
+    0%,
+    100% { transform: translateY(0px) rotate(-2.5deg);}
+    25% {transform: translateY(-5px) rotate(0deg);}
+    50% { transform: translateY(0px) rotate(2.5deg);}
+    75% {transform: translateY(-5px) rotate(0deg);}
+}
+
+@keyframes cn-walk-foot-left {
+    0%,
+    100% {transform: translateY(0px) rotate(0deg);}
+    25% {transform: translateY(-9px) rotate(0deg);}
+    50%{transform: translateY(0px) rotate(2.5deg) ;}
+    75% {transform: translateY(-5px) rotate(0deg);}
+}
+
+@keyframes cn-walk-foot-left {
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-9px) rotate(12deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(-6px);
+    }
+    75% {
+        transform: translateY(1px) rotate(-2deg);
+    }
+}
+
+@keyframes cn-walk-foot-right {
+    0%,
+    100% {transform: translateY(0px) rotate(-6deg);}
+    25% { transform: translateY(1px) rotate(-2deg);}
+    50% {transform: translateY(0px) rotate(0deg);}
+    75% {transform: translateY(-9px);}
+}
+
+@keyframes cn-walk-arm-left {
+    0%,
+    100% {transform: rotate(-11deg)}
+    50% {transform: rotate(12deg);}
+}
+
+@keyframes cn-walk-arm-right {
+    0%,
+    100% {transform: rotate(11deg)}
+    50% {transform: rotate(-12deg);}
+}
+
+@keyframes cn-walk-shadow {
+    0%,
+    100% {transform: scaleX(1); opacity: 0.72}
+    25%,
+    75% {
+        transform: scaleX(0.88);
+        opacity: 0.52;
+    }
+}
+
+@keyframes cn-side-walk-body {
+    0%,
+    100% {
+        transform: translateY(0px) rotate(-3deg)
+    }
+    25% {
+        transform: translateY(-5.5px) rotate(-1.5deg);
+    }
+    50% {transform: translateY(0px) rotate(-3deg);}
+    75% {transform: translateY(-5.5px) rotate(-1.5deg);}
+}
+
+
+@keyframes cn-side-stride-front {
+    0% {
+        transform: translate(0px, 0px) rotate(24deg);
+    }
+    25% {
+        transform: translate(2px, -7px) rotate(0deg);
+    }
+    50% {transform: translate(0px,0px) rotate(-26deg);}
+    75%{
+        transform: translate(-1px, 1px) rotate(0deg);
+    }
+    100% {
+        transform: translate(0px, 0px) rotate(24deg);
+    }
+}
+
+@keyframes cn-side-stride-back {
+    0% {transform: translate(0px, 0px) rotate(-26deg);}
+    25% {transform: translate(-1px, 1px) rotate(0deg);}
+    50% {transform: translate(0px, 0px) rotate(24deg);}
+    75% {transform: translate(2px, -7px) rotate(0deg);}
+    100% {transform: translate(0px, 0px) rotate(-26deg);}
+}
+
+@keyframes cn-side-arm-swing {
+    0%,
+    100% {transform: rotate(-18deg);}
+    50% {transform: rotate(20deg);}
+}
+
+@keyframes cn-patrol-front {
+    0%,
+    100% {transform: translateX(0px);}
+    25% {transform: translateX(-22px);}
+    50% {transform: translateX(0px);}
+    75% { transform: translateX(22px);}
+}
+
+@keyframes cn-patrol-directional {
+    0% {transform: translateX(20px) scaleX(1);}
+    44% { transform: translateX(-20px) scaleX(1);}
+    50% {transform: translateX(-20px) scaleX(1);}
+    94% {transform: translateX(20px) scale(-1);}
+    100% {transform: translateX(20px) scaleX(1);}
+}
+
+@keyframes cn-jump-body {
+    0%,
+    100% {transform: translateY(0px) scaleY(1) scaleX(1);}
+    14% {transform: translateY(5px) scaleY(0.89) scaleX(1.08);}
+    28% {transform: translateY(-20px) scaleY(1.07) scaleX(0.94);}
+    46% {transform: translateY(-32px) scaleY(1.03) scaleX(0.98);}
+    64% {transform: translateY(-10px) scaleY(1.05) scaleX(0.96);}
+    76% {transform: translateY(4px) scaleY(0.9) scaleX(1.07);}
+    88% {transform: translateY(-1px) scaleY(1.02) scaleX(0.99);}
+}
+
+@keyframes cn-jump-shadow {
+    0%,
+    100% {transform: scaleX(1); opacity: 0.72;}
+    14%,
+    76% {
+        transform: scaleX(1.1);
+        opacity: 0.82;
+    }
+    46% {
+        transform: scaleX(0.56);
+        opacity: 0.28;
+    }
+}
+
+@keyframes cn-jump-foot-left {
+    0%,
+    14%,
+    76%,
+    100% {transform: translateY(0px) rotate(0deg);}
+    38%,
+    56% {
+        transform: translateY(-5px) rotate(18deg);
+    }
+}
+
+@keyframes cn-jump-foot-right {
+    0%,
+    14%,
+    76%,
+    100% {transform: translateY(0px) rotate(0deg);}
+    38%,
+    56% {
+        transform: translateY(-5px) rotate(-18deg);
+    }
+}
+
+@keyframes cn-jump-arm-left {
+    0%,
+    100% {transform: rotate(0deg);}
+    14% {transform: rotate(-10deg);}
+    42% {transform: rotate(52deg);}
+    76% {transform: rotate(-8deg);}
+}
+
+@keyframes cn-jump-arm-right {
+    0%,
+    100% {transform: rotate(0deg);}
+    14% {transform: rotate(10deg);}
+    42% {transform: rotate(-52deg);}
+    76% {transform: rotate(8deg);}
+}
+
+
+@keyframes cn-side-jump-arm {
+    0%,
+    100% {transform: rotate(0deg);}
+    14% {transform: rotate(18deg);}
+    44% {transform: rotate(-42deg);}
+    76%{transform: rotate(12deg);}
+}
+
+@keyframes cn-jump-flower {
+    0%,
+    100% {transform: rotate(0deg);}
+    14% {transform: rotate(-10deg);}
+    46% {transform: rotate(16deg);}
+    78% {transform: rotate(-14deg);}
+}
+
+
+
+/*expression secondary motion*/
+@keyframes cn-exr-blink {
+    0%,
+    44%,
+    50%,
+    100% {transform: scaleY(1);}
+    47% {transform: scaleY(0.12);}
+}
+
+@keyframes cn-expr-blink-slow {
+    0%,
+    45%,
+    51%,
+    100% {transform: scaleY(1);}
+    48% {transform: scaleY(0.12);}
+}
+
+@keyframes cn-expr-attentive-eyes {
+    0%,
+    100% {transform: translateX(0px) scaleY(1);}
+    20% {transform: translateX(1.3px) scaleY(1);}
+    46%{transform: translateX(1.3px) scaleY(1);}
+    49% {transform: translateX(0px) scaleY(0.12);}
+    52% {transform: translateX(-1.3px) scaleY(1);}
+    78% {transform: translateX(-1.3px) scaleY(1);}
+}
+
+@keyframes cn-expr-arcs-happy {
+    0%,
+    100% {transform: scale(0.92) rotate(-10deg);}
+    50% {transform: scale(1.18) rotate(16deg);}
+}
+
+@keyframes cn-expr-star-right {
+    0%,
+    100% {transform: scale(1.16) rotate(12deg);}
+    50% {transform: scale(0.9) rotate(-14deg);}
+}
+
+@keyframes cn-expr-wink-chevron {
+    0%,
+    35%,
+    100% {transform: scaleY(1) translateY(0px);}
+    55% {transform: scaleY(0.68) translateY(1px);}
+    75% {transform: scaleY(1.1) translateY(-0.6px);}
+}
+
+@keyframes cn-expr-wink-open {
+    0%,
+    100% {transform: scale(1);}
+    55% {transform: scale(1.08);}
+}
+
+@keyframes cn-expr-proud-brow {
+    0%,
+    100% {transform: translateY(0px);}
+    50% {transform: translateY(-2.1);}
+}
+
+@keyframes cn-expr-proud-eyes {
+    0%,
+    100% {transform: translateY(0px) scaleX(1);}
+    50% {transform: translateY(-1px) scaleX(1.05);}
+}
+
+@keyframes cn-expr-focus-brow-l {
+    0%,
+    100% {transform: rotate(0deg) translateY(0px);}
+    50% {transform: rotate(5deg) translateY(0.9px);}
+}
+
+@keyframes cn-expr-focus-brow-r {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0px);
+    }
+    50% {transform: rotate(-5deg) translateY(0.9px);}
+}
+
+@keyframes cn-expr-focus-eyes {
+    0%,
+    100% {transform: translateX(-1px) scale(1);}
+    50% {transform: translateX(1.2px) scale(1.04);}
+}
+
+@keyframes cn-expr-ponder-eyes {
+    0%,
+    100% {transform: translate(0px, 0px);}
+    33% {transform: translate(1.8px, -1.6px);}
+    68%{transform: translate(-1.2px, -1px);}    
+}
+
+@keyframes cn-expr-think-brows {
+    0%,
+    100% { transform: translateY(0px);}
+    50% {transform: translateY(-1.4px);}
+}
+
+@keyframes cn-expr-confused-brow-l {
+    0%,
+    100% {transform: translateY(0px) rotate(0deg);}
+    50% {transform: translateY(-2.5px) rotate(-5deg);}
+}
+
+@keyframes cn-expr-confused-brow-r {
+    0%,
+    100% {transform: translateY(0px) rotate(0deg);}
+    50% {transform: translateY(1.4px) rotate(5deg);}
+}
+
+@keyframes cn-expr-confused-eye-l {
+    0%,
+    100% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+}
+
+@keyframes cn-expr-confused-eye-r {
+    0%,
+    100% {transform: scale(1) translate(0px, 0px);}
+    50% {transform: scale(0.84) translate(0.9px, -0.7px );}
+}
+
+@keyframes cn-expr-surprised-eye {
+    0%,
+    100% {transform: scale(1);}
+    30% {transform: scale(1.14);}
+    60% {transform: scale(0.96);}
+    82% {transform: scale(1.1);}
+}
+
+@keyframes cn-expr-surprised-brow {
+    0%,
+    100% {transform: translateY(0px);}
+    30% {transform: translateY(-3px);}
+    65% {transform: translateY(-1.2px);}
+}
+
+@keyframes cn-expr-sleepy-eye {
+    0%,
+    100% {transform: translateY(0px) scaleY(1);}
+    50% {transform: translateY(1.4px) scaleY(0.82);}
+}
+
+@keyframes cn-expr-blush-pulse {
+    0%,
+    100% {opacity: 0.24; transform: scale(0.96);}
+    50% {opacity: 0.48; transform: scale(1.06);}
+}
+
+@keyframes cn-expr-mouth-joy {
+    0%,
+    100% {transform: scale(1,1);}
+    50% {transform: scale(1.05, 1.09);}
+}
+
+@keyframes cn-expr-mouth-soft {
+    0%,
+    100% {transform: translateY(0px) scaleX(1);}
+    50% {transform: translateY(-0.8px) scale(1.05);}
+}
+
+@keyframes cn-expr-mouth-smirk {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0px);
+    }
+    55% {transform: rotate(-5deg) translateY(-1px);}
+}
+
+@keyframes cn-expr-mouth-wobble {
+    0%,
+    100% { transform: rotate(-4deg) translateX(-0.6px);}
+    50% {transform: rotate(4deg) translateX(0.6px);}
+}
+
+@keyframes cn-expr-mouth-gasp {
+    0%,
+    100% {transform: scale(0.94, 0.96);}
+    50% {transform: scale(1.18, 1.28);}
+}
+
+@keyframes cn-expr-mouth-think {
+    0%,
+    100% {transform: translateX(0px);}
+    50% {transform: translateX(1.3px) translateY(0.5px);}
+}
+
+@keyframes cn-expr-sleep-float-1 {
+    0%,
+    100% {transform: translate(0px, 0px) scale(0.92); opacity: 0.35;}
+    50% {transform: translate(-2px, -5px) scale(1.08); opacity: 1;}
+}
+
+@keyframes cn-expr-sleep-float-2 {
+    0%,
+    100% {transform: translate(0px, 1px) scale(0.9); opacity: 0.25;}
+    50% {transform: translate(-3px, -7px) scale(1.12); opacity: 1;}
+}
+
+@keyframes cn-expr-head-sleepy {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.2deg) translateY(2.2px);
+  }
+}
+
+@keyframes cn-expr-head-confused {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4.2deg);
+  }
+}
+
+@keyframes cn-expr-head-surprised {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  28% {
+    transform: translateY(-3.2px) scale(1.02);
+  }
+  58% {
+    transform: translateY(0.6px) scale(0.99);
+  }
+}
+
+@keyframes cn-expr-nervous-eyes {
+  0%,
+  100% {
+    transform: translateX(-2.2px) scale(0.94);
+  }
+  25% {
+    transform: translateX(2.4px) scale(1.04);
+  }
+  50% {
+    transform: translateX(-2.2px) scale(0.92);
+  }
+  75% {
+    transform: translateX(2.0px) translateY(-1px) scale(1.04);
+  }
+}
+
+@keyframes cn-expr-nervous-brows {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.2px);
+  }
+}
+
+@keyframes cn-expr-nervous-mouth {
+  0%,
+  100% {
+    transform: translateX(-1px) scaleY(1);
+  }
+  50% {
+    transform: translateX(1px) scaleY(1.12);
+  }
+}
+
+@keyframes cn-expr-sweat-drop {
+  0% {
+    transform: translateY(-2px) scale(0.88);
+    opacity: 0;
+  }
+  22% {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(7px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes cn-nervous-patrol {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+  75% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes cn-nervous-body {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2.8deg);
+  }
+  25% {
+    transform: translateY(-4.5px) rotate(0.4deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(2.8deg);
+  }
+  75% {
+    transform: translateY(-4.5px) rotate(-0.4deg);
+  }
+}
+
+@keyframes cn-nervous-head {
+  0%,
+  100% {
+    transform: rotate(-2.4deg) translateX(-1px);
+  }
+  50% {
+    transform: rotate(2.4deg) translateX(1px);
+  }
+}
+
+@keyframes cn-nervous-arm-left {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes cn-nervous-arm-right {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+/* 1. open-happy */
+.cactnode-animated.cactnode-expr-open-happy .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-open-happy .cn-expr-eye-right {
+  animation: cn-expr-blink 3.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-open-happy .cn-expr-mouth {
+  animation: cn-expr-mouth-joy 2.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-open-happy .cn-expr-blush {
+  animation: cn-expr-blush-pulse 2.2s ease-in-out infinite;
+}
+
+/* 2. smiling-eyes */
+.cactnode-animated.cactnode-expr-smiling-eyes .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-smiling-eyes .cn-expr-eye-right {
+  animation: cn-expr-arcs-happy 1.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-smiling-eyes .cn-expr-mouth {
+  animation: cn-expr-mouth-joy 1.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-smiling-eyes .cn-expr-blush {
+  animation: cn-expr-blush-pulse 1.8s ease-in-out infinite;
+}
+
+/* 3. attentive */
+.cactnode-animated.cactnode-expr-attentive .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-attentive .cn-expr-eye-right {
+  animation: cn-expr-attentive-eyes 3.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-attentive .cn-expr-mouth {
+  animation: cn-expr-mouth-soft 2.6s ease-in-out infinite;
+}
+
+/* 4. gentle */
+.cactnode-animated.cactnode-expr-gentle .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-gentle .cn-expr-eye-right {
+  animation: cn-expr-blink-slow 4.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-gentle .cn-expr-mouth {
+  animation: cn-expr-mouth-soft 3.0s ease-in-out infinite;
+}
+
+/* 5. excited */
+.cactnode-animated.cactnode-expr-excited .cn-expr-star-left {
+  animation: cn-expr-star-left 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-excited .cn-expr-star-right {
+  animation: cn-expr-star-right 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-excited .cn-expr-mouth {
+  animation: cn-expr-mouth-joy 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-excited .cn-expr-blush {
+  animation: cn-expr-blush-pulse 1.15s ease-in-out infinite;
+}
+
+/* 6. wink */
+.cactnode-animated.cactnode-expr-wink .cn-expr-eye-left {
+  animation: cn-expr-wink-open 2.1s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-wink .cn-expr-wink-eye {
+  animation: cn-expr-wink-chevron 2.1s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-wink .cn-expr-mouth {
+  animation: cn-expr-mouth-smirk 2.1s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-wink .cn-expr-blush {
+  animation: cn-expr-blush-pulse 2.1s ease-in-out infinite;
+}
+
+/* 7. proud */
+.cactnode-animated.cactnode-expr-proud .cn-expr-brow-left,
+.cactnode-animated.cactnode-expr-proud .cn-expr-brow-right {
+  animation: cn-expr-proud-brow 2.3s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-proud .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-proud .cn-expr-eye-right {
+  animation: cn-expr-proud-eyes 2.3s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-proud .cn-expr-mouth {
+  animation: cn-expr-mouth-soft 2.3s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-proud .cn-expr-blush {
+  animation: cn-expr-blush-pulse 2.3s ease-in-out infinite;
+}
+
+/* 8. focused */
+.cactnode-animated.cactnode-expr-focused .cn-expr-brow-left {
+  animation: cn-expr-focus-brow-l 2.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-focused .cn-expr-brow-right {
+  animation: cn-expr-focus-brow-r 2.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-focused .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-focused .cn-expr-eye-right {
+  animation: cn-expr-focus-eyes 2.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-focused .cn-expr-mouth {
+  animation: cn-expr-mouth-soft 2.2s ease-in-out infinite;
+}
+
+/* 9. thinking */
+.cactnode-animated.cactnode-expr-thinking .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-thinking .cn-expr-eye-right {
+  animation: cn-expr-ponder-eyes 3.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-thinking .cn-expr-brow-left,
+.cactnode-animated.cactnode-expr-thinking .cn-expr-brow-right {
+  animation: cn-expr-think-brows 3.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-thinking .cn-expr-mouth {
+  animation: cn-expr-mouth-think 3.0s ease-in-out infinite;
+}
+
+/* 10. confused */
+.cactnode-animated.cactnode-expr-confused .cn-expr-brow-left {
+  animation: cn-expr-confused-brow-l 2.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-confused .cn-expr-brow-right {
+  animation: cn-expr-confused-brow-r 2.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-confused .cn-expr-eye-left {
+  animation: cn-expr-confused-eye-l 2.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-confused .cn-expr-eye-right {
+  animation: cn-expr-confused-eye-r 2.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-confused .cn-expr-mouth {
+  animation: cn-expr-mouth-wobble 1.6s ease-in-out infinite;
+}
+
+/* 11. surprised */
+.cactnode-animated.cactnode-expr-surprised .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-surprised .cn-expr-eye-right {
+  animation: cn-expr-surprised-eye 1.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-surprised .cn-expr-brow-left,
+.cactnode-animated.cactnode-expr-surprised .cn-expr-brow-right {
+  animation: cn-expr-surprised-brow 1.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-surprised .cn-expr-mouth {
+  animation: cn-expr-mouth-gasp 1.4s ease-in-out infinite;
+}
+
+/* 12. sleepy */
+.cactnode-animated.cactnode-expr-sleepy .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-sleepy .cn-expr-eye-right {
+  animation: cn-expr-sleepy-eye 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-sleepy .cn-expr-mouth {
+  animation: cn-expr-mouth-yawn 2.8s ease-in-out infinite;
+}
+.cactnode-animated .cn-rig-sleep-z {
+  transform-origin: 90px 40px;
+  animation: cn-sleep-z 2.4s ease-in-out infinite;
+}
+.cactnode-animated .cn-expr-sleep-z-1 {
+  animation: cn-expr-sleep-float-1 2.4s ease-in-out infinite;
+}
+.cactnode-animated .cn-expr-sleep-z-2 {
+  animation: cn-expr-sleep-float-2 2.4s ease-in-out 0.45s infinite;
+}
+
+/* 13. nervous */
+.cactnode-animated.cactnode-expr-nervous .cn-expr-eye-left,
+.cactnode-animated.cactnode-expr-nervous .cn-expr-eye-right {
+  animation: cn-expr-nervous-eyes 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-nervous .cn-expr-brow-left,
+.cactnode-animated.cactnode-expr-nervous .cn-expr-brow-right {
+  animation: cn-expr-nervous-brows 0.55s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-nervous .cn-expr-mouth {
+  animation: cn-expr-nervous-mouth 0.28s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-expr-nervous .cn-expr-sweat {
+  animation: cn-expr-sweat-drop 1.25s ease-in infinite;
+}
+
+/* NEUTRAL pose subtle life (ensures all 12 expression sheet previews & calm states animate!) */
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-breathe-head 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none .cn-rig-flower {
+  transform-origin: 158px 54px;
+  animation: cn-flower-sway 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-shadow-breathe 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none.cactnode-expr-sleepy .cn-rig-head {
+  animation: cn-expr-head-sleepy 3.0s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none.cactnode-expr-confused .cn-rig-head {
+  animation: cn-expr-head-confused 2.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-neutral.cactnode-motion-none.cactnode-expr-surprised .cn-rig-head {
+  animation: cn-expr-head-surprised 1.4s ease-in-out infinite;
+}
+
+/* ---------- Pose Binding Classes (when no locomotion motion overrides) ---------- */
+
+/* HERO */
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-breathe-head 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-wave-left 2.1s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-arm-right-tablet {
+  transform-origin: 168px 136px;
+  animation: cn-tablet-bob 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-flower {
+  transform-origin: 158px 54px;
+  animation: cn-flower-sway 2.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-hero.cactnode-motion-none .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-shadow-breathe 2.8s ease-in-out infinite;
+}
+
+/* IDLE / WELCOME */
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 2.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-breathe-head 2.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-wave-right 1.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-flower {
+  transform-origin: 158px 54px;
+  animation: cn-flower-sway 2.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-motion-lines {
+  transform-origin: 204px 104px;
+  animation: cn-motion-lines 1.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-idle.cactnode-motion-none .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-shadow-breathe 2.4s ease-in-out infinite;
+}
+
+/* TEACHING / EXPLAINING */
+.cactnode-animated.cactnode-pose-teaching.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 2.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-teaching.cactnode-motion-none .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-teach-head 2.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-teaching.cactnode-motion-none .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-pointer-tap 1.9s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-teaching.cactnode-motion-none .cn-rig-flower {
+  transform-origin: 158px 54px;
+  animation: cn-flower-sway 2.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-teaching.cactnode-motion-none .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-shadow-breathe 2.6s ease-in-out infinite;
+}
+
+/* THINKING / DEBUGGING */
+.cactnode-animated.cactnode-pose-thinking.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 3.4s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-thinking.cactnode-motion-none .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-think-head 3.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-thinking.cactnode-motion-none .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-think-scratch 2.2s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-thinking .cn-rig-prop-cloud {
+  transform-origin: 214px 48px;
+  animation: cn-float-soft 2.6s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-thinking .cn-rig-prop-qmark {
+  transform-origin: 65px 58px;
+  animation: cn-float-alt 2.9s ease-in-out infinite;
+}
+
+/* SUCCESS / CELEBRATION */
+.cactnode-animated.cactnode-pose-success.cactnode-motion-none .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-success-hop 1.15s cubic-bezier(0.32, 0.72, 0.36, 1) infinite;
+}
+.cactnode-animated.cactnode-pose-success.cactnode-motion-none .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-cheer-left 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-success.cactnode-motion-none .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-cheer-right 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-success.cactnode-motion-none .cn-rig-flower {
+  transform-origin: 158px 54px;
+  animation: cn-flower-celebrate 1.15s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-success .cn-rig-prop-confetti {
+  transform-origin: 130px 80px;
+  animation: cn-confetti-dance 1.8s ease-in-out infinite;
+}
+.cactnode-animated.cactnode-pose-success.cactnode-motion-none .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-success-shadow 1.15s cubic-bezier(0.32, 0.72, 0.36, 1) infinite;
+}
+
+/* ---------- Full-Body Locomotion Bindings (Front, 3/4 & Side Views) ---------- */
+
+/* MOTION: IDLE */
+.cactnode-motion-idle .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-breathe-body 2.3s ease-in-out infinite;
+}
+.cactnode-motion-idle .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-breathe-head 2.3s ease-in-out infinite;
+}
+.cactnode-motion-idle .cn-rig-flower {
+  transform-origin: 156px 54px;
+  animation: cn-flower-sway 2.3s ease-in-out infinite;
+}
+.cactnode-motion-idle .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-shadow-breathe 2.3s ease-in-out infinite;
+}
+
+/* MOTION: WALK & WALK-AROUND (Front & 3/4 views) */
+.cactnode-motion-walk .cn-rig-root,
+.cactnode-motion-walk-around .cn-rig-root {
+  transform-origin: 130px 255px;
+  animation: cn-walk-body 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-foot-left,
+.cactnode-motion-walk-around .cn-rig-foot-left {
+  transform-origin: 111px 240px;
+  animation: cn-walk-foot-left 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-foot-right,
+.cactnode-motion-walk-around .cn-rig-foot-right {
+  transform-origin: 149px 240px;
+  animation: cn-walk-foot-right 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-arm-left,
+.cactnode-motion-walk-around .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-walk-arm-left 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-arm-right,
+.cactnode-motion-walk-around .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-walk-arm-right 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-flower,
+.cactnode-motion-walk-around .cn-rig-flower {
+  transform-origin: 156px 54px;
+  animation: cn-flower-sway 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-shadow,
+.cactnode-motion-walk-around .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-walk-shadow 0.68s ease-in-out infinite;
+}
+
+/* Side Profile Walk Specialization (2-foot scissor stride + side arm swing) */
+.cactnode-motion-walk [data-turnaround-view="side"] .cn-rig-root,
+.cactnode-motion-walk-around [data-turnaround-view="side"] .cn-rig-root {
+  transform-origin: 130px 255px;
+  animation: cn-side-walk-body 0.68s ease-in-out infinite;
+}
+.cactnode-motion-walk .cn-rig-foot-side-front,
+.cactnode-motion-walk-around .cn-rig-foot-side-front {
+  transform-origin: 130px 240px;
+  animation: cn-side-stride-front 0.68s linear infinite;
+}
+.cactnode-motion-walk .cn-rig-foot-side-back,
+.cactnode-motion-walk-around .cn-rig-foot-side-back {
+  transform-origin: 130px 240px;
+  animation: cn-side-stride-back 0.68s linear infinite;
+}
+.cactnode-motion-walk .cn-rig-arm-side,
+.cactnode-motion-walk-around .cn-rig-arm-side {
+  transform-origin: 131px 135px;
+  animation: cn-side-arm-swing 0.68s ease-in-out infinite;
+}
+
+/* Walk Around Horizontal Patrol (Front sways left-right; 3/4 & Side walk & flip direction!) */
+.cactnode-motion-walk-around .cn-rig-patrol-front {
+  transform-origin: 130px 160px;
+  animation: cn-patrol-front 3.6s ease-in-out infinite;
+}
+.cactnode-motion-walk-around .cn-rig-patrol-directional {
+  transform-origin: 130px 160px;
+  animation: cn-patrol-directional 4.0s linear infinite;
+}
+
+/* MOTION: JUMP (All 3 Views!) */
+.cactnode-motion-jump .cn-rig-root {
+  transform-origin: 130px 262px;
+  animation: cn-jump-body 1.05s cubic-bezier(0.32, 0.72, 0.36, 1) infinite;
+}
+.cactnode-motion-jump .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-jump-shadow 1.05s cubic-bezier(0.32, 0.72, 0.36, 1) infinite;
+}
+.cactnode-motion-jump .cn-rig-foot-left {
+  transform-origin: 111px 240px;
+  animation: cn-jump-foot-left 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-foot-right {
+  transform-origin: 149px 240px;
+  animation: cn-jump-foot-right 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-foot-side-front {
+  transform-origin: 130px 240px;
+  animation: cn-jump-foot-left 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-foot-side-back {
+  transform-origin: 130px 240px;
+  animation: cn-jump-foot-right 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-jump-arm-left 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-jump-arm-right 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-arm-side {
+  transform-origin: 131px 135px;
+  animation: cn-side-jump-arm 1.05s ease-in-out infinite;
+}
+.cactnode-motion-jump .cn-rig-flower {
+  transform-origin: 156px 54px;
+  animation: cn-jump-flower 1.05s ease-in-out infinite;
+}
+
+/* MOTION: NERVOUS (Low-time anxious pacing, rapid steps, flapping arms & trembling!) */
+.cactnode-motion-nervous .cn-rig-patrol-front {
+  transform-origin: 130px 160px;
+  animation: cn-nervous-patrol 1.4s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-root {
+  transform-origin: 130px 255px;
+  animation: cn-nervous-body 0.36s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-head {
+  transform-origin: 130px 120px;
+  animation: cn-nervous-head 0.36s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-foot-left {
+  transform-origin: 111px 240px;
+  animation: cn-walk-foot-left 0.36s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-foot-right {
+  transform-origin: 149px 240px;
+  animation: cn-walk-foot-right 0.36s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-arm-left {
+  transform-origin: 92px 136px;
+  animation: cn-nervous-arm-left 0.32s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-arm-right {
+  transform-origin: 168px 136px;
+  animation: cn-nervous-arm-right 0.32s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-flower {
+  transform-origin: 156px 54px;
+  animation: cn-flower-sway 0.36s ease-in-out infinite;
+}
+.cactnode-motion-nervous .cn-rig-shadow {
+  transform-origin: 130px 263px;
+  animation: cn-walk-shadow 0.36s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .cactnode-animated *,
+  .cactnode-motion-idle *,
+  .cactnode-motion-walk *,
+  .cactnode-motion-walk-around *,
+  .cactnode-motion-jump *,
+  .cactnode-motion-nervous * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
