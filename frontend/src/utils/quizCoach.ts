@@ -658,3 +658,175 @@ export function resolveCoachVisualState(input: ResolveCoachStateInput): CoachVis
   }
   return resolved;
 }
+
+
+const ALL_LOCAL_SURVIVAL_POOL: Array<{module: 'trees' | 'linear' | 'graphs'; mode: string}> = [
+    {module: 'trees', mode: 'inorder'},
+    {module: 'trees', mode: 'preorder'},
+    {module: 'trees', mode: 'postorder'},
+    {module: 'linear', mode: 'stack'},
+    {module: 'linear', mode: 'queue'},
+    {module: 'graphs', mode: 'bfs'},
+    {module: 'graphs', mode: 'dfs'},
+];
+
+let fallbackIdSeq = 0;
+let lastLocalSurvivalKey = '';
+
+export function buildLocalChallenge(
+  module: DSModule | 'all',
+  stage: number,
+  mode?: string,
+): QuizChallenge {
+  fallbackIdSeq += 1;
+  let resolvedModule: 'trees' | 'linear' | 'graphs';
+  let resolvedMode = mode;
+
+  if (module === 'all') {
+    const candidates = ALL_LOCAL_SURVIVAL_POOL.filter(
+      (entry) => `${entry.module}:${entry.mode}` !== lastLocalSurvivalKey,
+    );
+    const picked = candidates[Math.floor(Math.random() * candidates.length)] ?? ALL_LOCAL_SURVIVAL_POOL[0];
+    resolvedModule = picked.module;
+    resolvedMode = picked.mode;
+    lastLocalSurvivalKey = `${picked.module}:${picked.mode}`;
+  } else {
+    resolvedModule = getCanonicalModuleKey(module);
+  }
+
+  if (resolvedModule === 'trees') {
+    const op =
+      resolvedMode && ['inorder', 'preorder', 'postorder'].includes(resolvedMode)
+        ? resolvedMode
+        : (['inorder', 'preorder', 'postorder'] as const)[(stage - 1) % 3];
+
+    const base = 20 + ((stage * 7 + fallbackIdSeq * 3) % 35);
+    const vRoot = base + 20;
+    const vL = base + 8;
+    const vR = base + 34;
+    const vLL = base + 2;
+    const vLR = base + 14;
+    const vRL = base + 27;
+    const vRR = base + 41;
+
+    const useFive = stage === 1;
+    const nodes = useFive
+      ? [
+          { id: vRoot, value: vRoot, left: vL, right: vR, x: 0.5, y: 0.16 },
+          { id: vL, value: vL, left: vLL, right: vLR, x: 0.28, y: 0.52 },
+          { id: vR, value: vR, left: null, right: null, x: 0.72, y: 0.52 },
+          { id: vLL, value: vLL, left: null, right: null, x: 0.15, y: 0.84 },
+          { id: vLR, value: vLR, left: null, right: null, x: 0.41, y: 0.84 },
+        ]
+      : [
+          { id: vRoot, value: vRoot, left: vL, right: vR, x: 0.5, y: 0.14 },
+          { id: vL, value: vL, left: vLL, right: vLR, x: 0.28, y: 0.48 },
+          { id: vR, value: vR, left: vRL, right: vRR, x: 0.72, y: 0.48 },
+          { id: vLL, value: vLL, left: null, right: null, x: 0.14, y: 0.84 },
+          { id: vLR, value: vLR, left: null, right: null, x: 0.39, y: 0.84 },
+          { id: vRL, value: vRL, left: null, right: null, x: 0.61, y: 0.84 },
+          { id: vRR, value: vRR, left: null, right: null, x: 0.86, y: 0.84 },
+        ];
+
+    const expectedSequence = useFive
+      ? op === 'inorder'
+        ? [vLL, vL, vLR, vRoot, vR]
+        : op === 'preorder'
+          ? [vRoot, vL, vLL, vLR, vR]
+          : [vLL, vLR, vL, vR, vRoot]
+      : op === 'inorder'
+        ? [vLL, vL, vLR, vRoot, vRL, vR, vRR]
+        : op === 'preorder'
+          ? [vRoot, vL, vLL, vLR, vR, vRL, vRR]
+          : [vLL, vLR, vL, vRL, vRR, vR, vRoot];
+
+    const guide = getOperationGuide(op);
+    return {
+      id: `local-trees-${op}-${stage}-${fallbackIdSeq}`,
+      module: 'trees',
+      stage,
+      title: guide.label,
+      prompt: `Click the nodes in ${guide.label} order (${guide.shortRule}).`,
+      operation: op,
+      expectedSequence,
+      timeLimitSeconds: Math.max(20, 36 - stage * 2),
+      structure: { nodes, rootId: vRoot } satisfies TreeCanvasData,
+      hint: guide.detailedRule,
+    };
+  }
+
+  if (resolvedModule === 'linear') {
+    const op =
+      resolvedMode === 'queue' || resolvedMode === 'stack'
+        ? resolvedMode
+        : stage % 2 === 0
+          ? 'queue'
+          : 'stack';
+    const items = ['A', 'B', 'C', 'D'].slice(0, Math.min(4, 2 + stage));
+    const addOp = op === 'stack' ? 'push' : 'enqueue';
+    const remOp = op === 'stack' ? 'pop' : 'dequeue';
+    const operations = [
+      ...items.map((val) => ({ op: addOp, val })),
+    ];
+    const expected = op === 'stack' ? items[items.length - 1] : items[0];
+    const guide = getOperationGuide(op);
+    return {
+      id: `local-linear-${op}-${stage}-${fallbackIdSeq}`,
+      module: 'linear',
+      stage,
+      title: `${op === 'queue' ? 'Queue' : 'Stack'} Packet Sorter`,
+      prompt: `Which element will be removed next by ${remOp}()?`,
+      operation: op,
+      expectedSequence: [expected],
+      timeLimitSeconds: Math.max(18, 30 - stage * 2),
+      structure: {
+        mode: op,
+        items: items.map((v) => ({ id: v, value: v })),
+      } satisfies LinearCanvasData,
+      operations,
+      hint: guide.detailedRule,
+    };
+  }
+
+  const op =
+    resolvedMode === 'dfs' || resolvedMode === 'bfs'
+      ? resolvedMode
+      : stage % 2 === 0
+        ? 'dfs'
+        : 'bfs';
+  const graph: GraphCanvasData = {
+    nodes: [
+      { id: 'A', x: 0.5, y: 0.16 },
+      { id: 'B', x: 0.24, y: 0.48 },
+      { id: 'C', x: 0.76, y: 0.48 },
+      { id: 'D', x: 0.2, y: 0.84 },
+      { id: 'E', x: 0.68, y: 0.84 },
+    ],
+    edges: [
+      { from: 'A', to: 'B' },
+      { from: 'A', to: 'C' },
+      { from: 'B', to: 'D' },
+      { from: 'B', to: 'E' },
+      { from: 'C', to: 'E' },
+    ],
+    directed: false,
+    frontier: [],
+    frontierLabel: op === 'bfs' ? 'Queue' : 'Stack',
+  };
+  const expectedSequence = op === 'bfs' ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'D', 'E', 'C'];
+  const guide = getOperationGuide(op);
+
+  return {
+    id: `local-graphs-${op}-${stage}-${fallbackIdSeq}`,
+    module: 'graphs',
+    stage,
+    title: `${op.toUpperCase()} Pathfinder`,
+    prompt: `Click the graph nodes in exact ${op.toUpperCase()} visit order starting from 'A'.`,
+    operation: op,
+    expectedSequence,
+    timeLimitSeconds: Math.max(20, 35 - stage * 2),
+    structure: graph,
+    startNode: 'A',
+    hint: guide.detailedRule,
+  };
+}
